@@ -4,10 +4,10 @@
   max-width: 64rem;
   margin: clamp(.4rem, 4vw, 3.25rem) auto;
   overflow: hidden;
-  border: 1px solid #dce8e8;
+  border: 1px solid var(--school-line);
   border-radius: 1.25rem;
-  background: #fff;
-  box-shadow: 0 1.2rem 3.5rem -2rem #102c3b60;
+  background: var(--school-surface);
+  box-shadow: var(--school-shadow-md);
 }
 
 .access-denied-copy {
@@ -18,7 +18,7 @@
 .access-denied h1 {
   max-width: 12ch;
   margin: 0 0 1rem;
-  color: #102c3b;
+  color: var(--school-ink);
   font-size: clamp(2.35rem, 4.35vw, 4rem);
   font-weight: 750;
   letter-spacing: -.06em;
@@ -28,7 +28,7 @@
 .access-denied p {
   max-width: 34ch;
   margin-bottom: 1.6rem;
-  color: #476168;
+  color: var(--school-muted);
   line-height: 1.65;
 }
 
@@ -37,21 +37,21 @@
   align-items: center;
   gap: .65rem;
   min-height: 2.8rem;
-  padding: .6rem 1rem;
-  border-radius: .65rem;
-  background: #126b5f;
-  color: #fff;
+  padding: .6rem 1.1rem;
+  border-radius: var(--school-radius-sm);
+  background: var(--school-accent);
+  color: var(--school-on-accent);
   font-size: .9rem;
   font-weight: 650;
 }
 
 .access-denied ::deep .access-denied-home:hover {
-  background: #0e534a;
-  color: #fff;
+  background: var(--school-accent-strong);
+  color: var(--school-on-accent);
 }
 
 .access-denied ::deep .access-denied-home:focus-visible {
-  outline: 2px solid #126b5f;
+  outline: 2px solid var(--school-accent);
   outline-offset: 3px;
 }
 
@@ -67,8 +67,8 @@
   overflow: hidden;
   isolation: isolate;
   background:
-    repeating-radial-gradient(circle at center, transparent 0 1.7rem, #a9efdf25 1.75rem 1.79rem, transparent 1.86rem 2.28rem),
-    radial-gradient(ellipse at 64% 39%, #256358 0%, #163943 55%, #102a39 100%);
+    repeating-radial-gradient(circle at center, transparent 0 1.7rem, rgba(255, 255, 255, 0.08) 1.75rem 1.79rem, transparent 1.86rem 2.28rem),
+    var(--school-brand-grad);
 }
 
 .access-denied-emblem {
@@ -76,11 +76,12 @@
   width: clamp(5rem, 11vw, 9rem);
   aspect-ratio: 1;
   place-items: center;
-  border: 1px solid #a6eddb70;
+  border: 1px solid rgba(255, 255, 255, 0.35);
   border-radius: 27%;
-  background: linear-gradient(150deg, #2a776b, #174353);
-  color: #d0fbef;
-  box-shadow: 0 1rem 2.25rem #071c2a70, inset 0 0 0 .35rem #ffffff0c;
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
+  color: #ffffff;
+  box-shadow: 0 1rem 2.25rem rgba(0, 0, 0, 0.28), inset 0 0 0 .35rem rgba(255, 255, 255, 0.08);
   transform: rotate(-8deg);
 }
 

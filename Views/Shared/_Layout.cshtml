@@ -4,7 +4,37 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - SchoolManagement</title>
+    <title>@ViewData["Title"] - G S M School</title>
+    <script>
+        (() => {
+            const VALID = ['light', 'dark', 'ocean', 'forest', 'sunset', 'system'];
+            const DARK_MODES = new Set(['dark', 'ocean']);
+            const resolve = pref => {
+                const choice = VALID.includes(pref) ? pref : 'light';
+                if (choice === 'system') {
+                    return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                }
+                return choice;
+            };
+            const apply = pref => {
+                const active = resolve(pref);
+                const root = document.documentElement;
+                root.dataset.theme = active;
+                root.dataset.themePref = VALID.includes(pref) ? pref : 'light';
+                root.dataset.bsTheme = DARK_MODES.has(active) ? 'dark' : 'light';
+                return active;
+            };
+            const saved = localStorage.getItem('gsm-school-theme') || 'light';
+            apply(saved);
+            window.setGsmTheme = theme => {
+                const choice = VALID.includes(theme) ? theme : 'light';
+                localStorage.setItem('gsm-school-theme', choice);
+                const active = apply(choice);
+                window.dispatchEvent(new CustomEvent('gsm-theme-changed', { detail: { preference: choice, active } }));
+            };
+            window.getGsmTheme = () => localStorage.getItem('gsm-school-theme') || 'light';
+        })();
+    </script>
     <script type="importmap"></script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/lib/bootstrap-icons/bootstrap-icons.min.css" asp-append-version="true" />
@@ -34,13 +64,98 @@
                 <span class="school-brand-mark" aria-hidden="true">
                     <i class="fi fi-rr-book-open-cover"></i>
                 </span>
-                <span>SchoolManagement</span>
+                <span>G S M School</span>
             </a>
 
             <div class="school-account">
+                <div class="dropdown theme-switcher">
+                    <button class="theme-switcher-btn dropdown-toggle" type="button" id="themeSwitcherBtn"
+                            data-bs-toggle="dropdown" aria-expanded="false" aria-label="Switch color theme"
+                            title="Switch theme">
+                        <span class="theme-dot" aria-hidden="true"></span>
+                        <span class="d-none d-md-inline" data-theme-current-label>Light</span>
+                    </button>
+                    <div class="dropdown-menu dropdown-menu-end theme-switcher-menu" aria-labelledby="themeSwitcherBtn">
+                        <div class="theme-switcher-heading">Appearance</div>
+                        <button type="button" class="theme-option-btn" data-theme-choice="light">
+                            <span class="theme-swatches" aria-hidden="true">
+                                <i style="background:#f3f6f8"></i>
+                                <i style="background:#ffffff"></i>
+                                <i style="background:#0f766e"></i>
+                            </span>
+                            <span class="theme-option-meta">
+                                <span>Light</span>
+                                <small>Crisp daylight teal</small>
+                            </span>
+                            <i class="bi bi-check2 theme-option-check" aria-hidden="true"></i>
+                        </button>
+                        <button type="button" class="theme-option-btn" data-theme-choice="dark">
+                            <span class="theme-swatches" aria-hidden="true">
+                                <i style="background:#0b141a"></i>
+                                <i style="background:#13222c"></i>
+                                <i style="background:#2dd4bf"></i>
+                            </span>
+                            <span class="theme-option-meta">
+                                <span>Dark</span>
+                                <small>Midnight slate</small>
+                            </span>
+                            <i class="bi bi-check2 theme-option-check" aria-hidden="true"></i>
+                        </button>
+                        <button type="button" class="theme-option-btn" data-theme-choice="ocean">
+                            <span class="theme-swatches" aria-hidden="true">
+                                <i style="background:#071326"></i>
+                                <i style="background:#0f2240"></i>
+                                <i style="background:#38bdf8"></i>
+                            </span>
+                            <span class="theme-option-meta">
+                                <span>Ocean</span>
+                                <small>Deep marine navy</small>
+                            </span>
+                            <i class="bi bi-check2 theme-option-check" aria-hidden="true"></i>
+                        </button>
+                        <button type="button" class="theme-option-btn" data-theme-choice="forest">
+                            <span class="theme-swatches" aria-hidden="true">
+                                <i style="background:#edf4ef"></i>
+                                <i style="background:#fafdfa"></i>
+                                <i style="background:#15803d"></i>
+                            </span>
+                            <span class="theme-option-meta">
+                                <span>Forest</span>
+                                <small>Botanical sage</small>
+                            </span>
+                            <i class="bi bi-check2 theme-option-check" aria-hidden="true"></i>
+                        </button>
+                        <button type="button" class="theme-option-btn" data-theme-choice="sunset">
+                            <span class="theme-swatches" aria-hidden="true">
+                                <i style="background:#f9f2ea"></i>
+                                <i style="background:#fffbf7"></i>
+                                <i style="background:#c2410c"></i>
+                            </span>
+                            <span class="theme-option-meta">
+                                <span>Sunset</span>
+                                <small>Warm sandstone</small>
+                            </span>
+                            <i class="bi bi-check2 theme-option-check" aria-hidden="true"></i>
+                        </button>
+                        <hr class="dropdown-divider my-1" />
+                        <button type="button" class="theme-option-btn" data-theme-choice="system">
+                            <span class="theme-swatches" aria-hidden="true">
+                                <i style="background:#f3f6f8"></i>
+                                <i style="background:#0b141a"></i>
+                                <i style="background:#0f766e"></i>
+                            </span>
+                            <span class="theme-option-meta">
+                                <span>System</span>
+                                <small>Match device mode</small>
+                            </span>
+                            <i class="bi bi-check2 theme-option-check" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </div>
+
                 @if (signedIn)
                 {
-                    <span class="school-account-name d-none d-sm-inline" title="@User.Identity?.Name">@User.Identity?.Name</span>
+                    <span class="school-account-name d-none d-lg-inline" title="@User.Identity?.Name">@User.Identity?.Name</span>
                     <a class="school-avatar-link" asp-controller="Profile" asp-action="Index" aria-label="My Profile">
                         <partial name="_ProfileAvatar" />
                     </a>
@@ -90,7 +205,7 @@
 
     <footer class="school-footer">
         <div class="school-footer-inner">
-            <span>&copy; @DateTime.Now.Year SchoolManagement</span>
+            <span>&copy; @DateTime.Now.Year G S M School</span>
             <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
         </div>
     </footer>

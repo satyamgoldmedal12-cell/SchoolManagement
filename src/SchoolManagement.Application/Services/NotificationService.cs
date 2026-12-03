@@ -49,6 +49,20 @@ public sealed class NotificationService : INotificationService
         }
     }
 
+    public async Task<bool> SendEmailAsync(string email, string name, string subject, string textBody, string htmlBody)
+    {
+        try
+        {
+            await _emailSender.SendAsync(email, name, subject, textBody, htmlBody);
+            return true;
+        }
+        catch (Exception exception)
+        {
+            _logger.LogWarning(exception, "Communication email failed for {Email}", email);
+            return false;
+        }
+    }
+
     public async Task<bool> SendTemporaryPasswordAsync(UserAccess user, string password, DateTime expiresAt)
     {
         try

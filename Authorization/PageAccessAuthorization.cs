@@ -33,6 +33,10 @@ public sealed record PageAccessRequirement(bool RequireAdd, string? Path = null)
     public const string FeeCollectionAddPolicy = "FeeCollectionAdd";
     public const string FeeDueReportReadPolicy = "FeeDueReportRead";
     public const string FeeReceiptsReadPolicy = "FeeReceiptsRead";
+    public const string ReportCardReadPolicy = "ReportCardRead";
+    public const string StudentParentReportsReadPolicy = "StudentParentReportsRead";
+    public const string NotificationsReadPolicy = "NotificationsRead";
+    public const string NotificationsAddPolicy = "NotificationsAdd";
 }
 
 public sealed class PageAccessHandler(PageAccessService pageAccess) : AuthorizationHandler<PageAccessRequirement>

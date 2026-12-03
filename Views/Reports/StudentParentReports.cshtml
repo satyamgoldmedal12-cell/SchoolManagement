@@ -1,0 +1,4 @@
+@model IReadOnlyList<StudentParentReportRow>
+@{ViewData["Title"]="Student / Parent Reports";}
+<h1 class="h3 mb-1">Student / Parent Reports</h1><p class="text-muted mb-4">Contact availability for student and primary parent.</p>
+<div class="card"><div class="card-body table-responsive"><table class="table"><thead><tr><th>Admission</th><th>Student</th><th>Class</th><th>Student email</th><th>Parent</th><th>Parent email</th></tr></thead><tbody>@foreach(var x in Model){<tr><td>@x.AdmissionNo</td><td>@x.StudentName</td><td>@x.ClassName</td><td>@x.StudentEmail</td><td>@x.ParentName</td><td>@x.ParentEmail</td></tr>}</tbody></table></div></div>

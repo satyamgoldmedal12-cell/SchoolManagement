@@ -1,0 +1,8 @@
+using System.ComponentModel.DataAnnotations;
+
+namespace SchoolManagement.Models;
+
+public sealed class ReportCardRow { public string SubjectName { get; set; } = string.Empty; public decimal MaxMarks { get; set; } public decimal? ObtainedMarks { get; set; } public bool IsAbsent { get; set; } public string Result => IsAbsent ? "Absent" : ObtainedMarks >= PassMarks ? "Pass" : "Fail"; public decimal PassMarks { get; set; } }
+public sealed class ReportCardViewModel { public int ExamId { get; set; } public int StudentSlno { get; set; } public string? StudentName { get; set; } public string? AdmissionNo { get; set; } public string? ExamName { get; set; } public IReadOnlyList<ExamItem> Exams { get; set; } = []; public IReadOnlyList<StudentSummaryDto> Students { get; set; } = []; public IReadOnlyList<ReportCardRow> Rows { get; set; } = []; }
+public sealed class StudentParentReportRow { public int StudentSlno { get; set; } public string AdmissionNo { get; set; } = string.Empty; public string StudentName { get; set; } = string.Empty; public string ClassName { get; set; } = string.Empty; public string? StudentEmail { get; set; } public string? ParentName { get; set; } public string? ParentEmail { get; set; } }
+public sealed class CommunicationModel { [Range(1,int.MaxValue)] public int StudentSlno { get; set; } [Required, StringLength(150)] public string Subject { get; set; } = string.Empty; [Required, StringLength(2000)] public string Message { get; set; } = string.Empty; public bool SendToParent { get; set; } = true; public bool SendToStudent { get; set; } = true; public IReadOnlyList<StudentParentReportRow> Recipients { get; set; } = []; }

@@ -4,8 +4,13 @@
 }
 
 <section class="profile-page" aria-labelledby="profile-title">
-    <h1 id="profile-title" class="h3 mb-3">My Profile</h1>
-    <form asp-action="UploadPhoto" method="post" enctype="multipart/form-data" class="profile-form profile-photo-form mb-3">
+    <div class="mb-4">
+        <p class="student-eyebrow mb-1">Account &amp; Preferences</p>
+        <h1 id="profile-title" class="h3 mb-1">My Profile</h1>
+        <p class="text-muted mb-0">Manage your personal details, photo, and workspace theme.</p>
+    </div>
+
+    <form asp-action="UploadPhoto" method="post" enctype="multipart/form-data" class="profile-form profile-photo-form mb-4">
         <div class="profile-photo-preview">
             <partial name="_ProfileAvatar" />
         </div>
@@ -18,7 +23,7 @@
         </div>
     </form>
 
-    <form asp-action="Index" method="post" class="profile-form">
+    <form asp-action="Index" method="post" class="profile-form mb-4">
         <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
         <input asp-for="Version" type="hidden" />
 
@@ -48,6 +53,99 @@
             <button type="submit" class="btn btn-primary">Save changes</button>
         }
     </form>
+
+    <section class="profile-form" aria-labelledby="appearance-title">
+        <div class="mb-3">
+            <h2 id="appearance-title" class="h5 mb-1">Appearance &amp; Theme</h2>
+            <p class="text-muted small mb-0">Choose from Light, Dark, Ocean, Forest, or Sunset modes. Saved automatically in this browser.</p>
+        </div>
+
+        <div class="theme-gallery-grid" role="group" aria-label="Choose theme">
+            <button type="button" class="theme-card-option" data-theme-choice="light">
+                <div class="theme-card-preview" style="background:#f3f6f8;">
+                    <div class="theme-preview-rail" style="background:#ffffff;border:1px solid #dce6ea;"></div>
+                    <div class="theme-preview-body">
+                        <div class="theme-preview-bar" style="background:#ffffff;border:1px solid #dce6ea;"></div>
+                        <div class="theme-preview-card" style="background:#ffffff;border:1px solid #dce6ea;">
+                            <div class="theme-preview-pill" style="background:#0f766e;"></div>
+                        </div>
+                    </div>
+                </div>
+                <span class="theme-card-label">Light <i class="bi bi-check-circle-fill theme-option-check" aria-hidden="true"></i></span>
+                <span class="theme-card-sub">Crisp daylight teal</span>
+            </button>
+
+            <button type="button" class="theme-card-option" data-theme-choice="dark">
+                <div class="theme-card-preview" style="background:#0b141a;">
+                    <div class="theme-preview-rail" style="background:#13222c;border:1px solid #243b49;"></div>
+                    <div class="theme-preview-body">
+                        <div class="theme-preview-bar" style="background:#13222c;border:1px solid #243b49;"></div>
+                        <div class="theme-preview-card" style="background:#13222c;border:1px solid #243b49;">
+                            <div class="theme-preview-pill" style="background:#2dd4bf;"></div>
+                        </div>
+                    </div>
+                </div>
+                <span class="theme-card-label">Dark <i class="bi bi-check-circle-fill theme-option-check" aria-hidden="true"></i></span>
+                <span class="theme-card-sub">Midnight slate</span>
+            </button>
+
+            <button type="button" class="theme-card-option" data-theme-choice="ocean">
+                <div class="theme-card-preview" style="background:#071326;">
+                    <div class="theme-preview-rail" style="background:#0f2240;border:1px solid #1e3a66;"></div>
+                    <div class="theme-preview-body">
+                        <div class="theme-preview-bar" style="background:#0f2240;border:1px solid #1e3a66;"></div>
+                        <div class="theme-preview-card" style="background:#0f2240;border:1px solid #1e3a66;">
+                            <div class="theme-preview-pill" style="background:#38bdf8;"></div>
+                        </div>
+                    </div>
+                </div>
+                <span class="theme-card-label">Ocean <i class="bi bi-check-circle-fill theme-option-check" aria-hidden="true"></i></span>
+                <span class="theme-card-sub">Deep marine navy</span>
+            </button>
+
+            <button type="button" class="theme-card-option" data-theme-choice="forest">
+                <div class="theme-card-preview" style="background:#edf4ef;">
+                    <div class="theme-preview-rail" style="background:#fafdfa;border:1px solid #cfe1d4;"></div>
+                    <div class="theme-preview-body">
+                        <div class="theme-preview-bar" style="background:#fafdfa;border:1px solid #cfe1d4;"></div>
+                        <div class="theme-preview-card" style="background:#fafdfa;border:1px solid #cfe1d4;">
+                            <div class="theme-preview-pill" style="background:#15803d;"></div>
+                        </div>
+                    </div>
+                </div>
+                <span class="theme-card-label">Forest <i class="bi bi-check-circle-fill theme-option-check" aria-hidden="true"></i></span>
+                <span class="theme-card-sub">Botanical sage</span>
+            </button>
+
+            <button type="button" class="theme-card-option" data-theme-choice="sunset">
+                <div class="theme-card-preview" style="background:#f9f2ea;">
+                    <div class="theme-preview-rail" style="background:#fffbf7;border:1px solid #e9d7c5;"></div>
+                    <div class="theme-preview-body">
+                        <div class="theme-preview-bar" style="background:#fffbf7;border:1px solid #e9d7c5;"></div>
+                        <div class="theme-preview-card" style="background:#fffbf7;border:1px solid #e9d7c5;">
+                            <div class="theme-preview-pill" style="background:#c2410c;"></div>
+                        </div>
+                    </div>
+                </div>
+                <span class="theme-card-label">Sunset <i class="bi bi-check-circle-fill theme-option-check" aria-hidden="true"></i></span>
+                <span class="theme-card-sub">Warm sandstone</span>
+            </button>
+
+            <button type="button" class="theme-card-option" data-theme-choice="system">
+                <div class="theme-card-preview" style="background:linear-gradient(125deg,#f3f6f8 50%,#0b141a 50%);">
+                    <div class="theme-preview-rail" style="background:#ffffff;border:1px solid #dce6ea;"></div>
+                    <div class="theme-preview-body">
+                        <div class="theme-preview-bar" style="background:#13222c;border:1px solid #243b49;"></div>
+                        <div class="theme-preview-card" style="background:#13222c;border:1px solid #243b49;">
+                            <div class="theme-preview-pill" style="background:#2dd4bf;"></div>
+                        </div>
+                    </div>
+                </div>
+                <span class="theme-card-label">System <i class="bi bi-check-circle-fill theme-option-check" aria-hidden="true"></i></span>
+                <span class="theme-card-sub">Match device mode</span>
+            </button>
+        </div>
+    </section>
 </section>
 
 @section Scripts {

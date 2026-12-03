@@ -1,12 +1,13 @@
 .profile-page {
-  max-width: 42rem;
+  max-width: 48rem;
 }
 
 .profile-page ::deep .profile-form {
-  padding: clamp(1rem, 3vw, 2rem);
+  padding: clamp(1.1rem, 3vw, 2rem);
   border: 1px solid var(--school-line);
-  border-radius: .9rem;
-  background: #fff;
+  border-radius: var(--school-radius-md);
+  background: var(--school-surface);
+  box-shadow: var(--school-shadow-sm);
 }
 
 .profile-page ::deep .profile-photo-form {
@@ -35,9 +36,10 @@
 .profile-email dt {
   margin-bottom: .35rem;
   font-weight: 600;
+  color: var(--school-ink);
 }
 
 .profile-email dd {
   margin: 0;
-  color: #4d6269;
+  color: var(--school-muted);
 }

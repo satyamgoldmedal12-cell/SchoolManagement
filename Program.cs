@@ -84,6 +84,14 @@ builder.Services.AddAuthorization(options =>
         .AddRequirements(new PageAccessRequirement(RequireAdd: false, Path: "/Finance/DueReport")));
     options.AddPolicy(PageAccessRequirement.FeeReceiptsReadPolicy, policy => policy.RequireAuthenticatedUser()
         .AddRequirements(new PageAccessRequirement(RequireAdd: false, Path: "/Finance/Receipts")));
+    options.AddPolicy(PageAccessRequirement.ReportCardReadPolicy, policy => policy.RequireAuthenticatedUser()
+        .AddRequirements(new PageAccessRequirement(RequireAdd: false, Path: "/Reports/ReportCard")));
+    options.AddPolicy(PageAccessRequirement.StudentParentReportsReadPolicy, policy => policy.RequireAuthenticatedUser()
+        .AddRequirements(new PageAccessRequirement(RequireAdd: false, Path: "/Reports/StudentParentReports")));
+    options.AddPolicy(PageAccessRequirement.NotificationsReadPolicy, policy => policy.RequireAuthenticatedUser()
+        .AddRequirements(new PageAccessRequirement(RequireAdd: false, Path: "/Reports/Notifications")));
+    options.AddPolicy(PageAccessRequirement.NotificationsAddPolicy, policy => policy.RequireAuthenticatedUser()
+        .AddRequirements(new PageAccessRequirement(RequireAdd: true, Path: "/Reports/Notifications")));
 
     options.AddPolicy("PasswordSetup", policy =>
     {

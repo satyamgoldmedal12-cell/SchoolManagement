@@ -189,7 +189,13 @@ public class CaptureEmailSender : IEmailSender
 {
     public List<(string Email, string Url)> Links { get; } = [];
     public List<(string Email, string Password, string LoginUrl, DateTime ExpiresAt)> TemporaryCredentials { get; } = [];
+    public List<(string Email, string Subject, string TextBody)> Messages { get; } = [];
     public bool Fail { get; set; }
+    public Task SendAsync(string email, string name, string subject, string textBody, string htmlBody)
+    {
+        if (Fail) throw new InvalidOperationException("Simulated SMTP failure");
+        Messages.Add((email, subject, textBody)); return Task.CompletedTask;
+    }
     public Task SendPasswordLinkAsync(string email, string name, string url, bool invitation)
     {
         if (Fail) throw new InvalidOperationException("Simulated SMTP failure");
@@ -201,6 +207,7 @@ public class CaptureEmailSender : IEmailSender
         TemporaryCredentials.Add((email, password, loginUrl, expiresAt)); return Task.CompletedTask;
     }
 }
+
 public class SchoolFactory : WebApplicationFactory<Program>
 {
     public const string AdminPassword = "Admin-Test-2026!";
