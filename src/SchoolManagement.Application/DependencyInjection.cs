@@ -17,6 +17,7 @@ public static class DependencyInjection
         services.AddScoped<IAdminSetupService, AdminSetupService>();
         services.AddScoped<IDailyOperationsService, DailyOperationsService>();
         services.AddScoped<IFinanceService, FinanceService>();
+        services.AddScoped<IReportCommunicationService, ReportCommunicationService>();
         services.AddScoped<IPageService, PageService>();
         services.AddScoped<IStudentService, StudentService>();
         services.AddScoped<PageInRoleService>();

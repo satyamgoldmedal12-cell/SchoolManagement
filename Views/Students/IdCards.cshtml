@@ -51,7 +51,7 @@ else
             <article class="student-id-card-print">
                 <header>
                     <div class="student-id-mark"><i class="bi bi-mortarboard-fill"></i></div>
-                    <div><strong>School Management</strong><small>Student Identity Card</small></div>
+                    <div><strong>G S M School</strong><small>Student Identity Card</small></div>
                 </header>
                 <div class="student-id-body">
                     <div class="student-id-avatar">@(string.IsNullOrWhiteSpace(student.FullName) ? "S" : student.FullName[..1].ToUpperInvariant())</div>
@@ -73,18 +73,18 @@ else
 
 <style>
     .student-id-card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: 1rem; }
-    .student-id-card-print { overflow: hidden; border: 1px solid #b9d8d1; border-radius: .85rem; background: #fff; box-shadow: 0 .2rem .8rem rgba(16,44,59,.1); }
-    .student-id-card-print header, .student-id-card-print footer { display: flex; align-items: center; gap: .55rem; padding: .65rem .8rem; background: #126b5f; color: #fff; }
+    .student-id-card-print { overflow: hidden; border: 1px solid var(--school-accent-border); border-radius: var(--school-radius-md); background: var(--school-surface); color: var(--school-ink); box-shadow: var(--school-shadow-sm); }
+    .student-id-card-print header, .student-id-card-print footer { display: flex; align-items: center; gap: .55rem; padding: .65rem .8rem; background: var(--school-brand-grad); color: #fff; }
     .student-id-card-print header strong, .student-id-card-print header small { display: block; }
-    .student-id-card-print header small { color: #d4f1e8; font-size: .7rem; }
+    .student-id-card-print header small { color: rgba(255,255,255,.85); font-size: .7rem; }
     .student-id-mark, .student-id-avatar { display: grid; place-items: center; }
-    .student-id-mark { width: 1.85rem; height: 1.85rem; border-radius: .45rem; background: #d9f4ec; color: #126b5f; }
+    .student-id-mark { width: 1.85rem; height: 1.85rem; border-radius: .45rem; background: rgba(255,255,255,.2); color: #fff; }
     .student-id-body { display: grid; grid-template-columns: 4.75rem minmax(0,1fr); gap: .8rem; padding: .95rem; }
-    .student-id-avatar { width: 4.75rem; height: 5.75rem; border-radius: .55rem; background: #e1f1ed; color: #126b5f; font-size: 1.8rem; font-weight: 750; }
-    .student-id-body h2 { margin: 0 0 .6rem; overflow: hidden; font-size: 1rem; text-overflow: ellipsis; white-space: nowrap; }
+    .student-id-avatar { width: 4.75rem; height: 5.75rem; border-radius: .55rem; background: var(--school-accent-soft); color: var(--school-accent); font-size: 1.8rem; font-weight: 750; }
+    .student-id-body h2 { margin: 0 0 .6rem; overflow: hidden; font-size: 1rem; text-overflow: ellipsis; white-space: nowrap; color: var(--school-ink); }
     .student-id-body dl { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .45rem; margin: 0; }
-    .student-id-body dt { color: #63767c; font-size: .64rem; font-weight: 700; text-transform: uppercase; }
-    .student-id-body dd { margin: .1rem 0 0; overflow-wrap: anywhere; font-size: .75rem; }
-    .student-id-card-print footer { justify-content: space-between; background: #f0f7f5; color: #46626a; font-size: .66rem; }
-    @@media print { .school-header, .school-navigation, .school-footer, .no-print { display: none !important; } .school-shell .school-content { padding: 0; } .student-id-card-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: .45rem; } .student-id-card-print { break-inside: avoid; box-shadow: none; } }
+    .student-id-body dt { color: var(--school-muted); font-size: .64rem; font-weight: 700; text-transform: uppercase; }
+    .student-id-body dd { margin: .1rem 0 0; overflow-wrap: anywhere; font-size: .75rem; color: var(--school-ink); }
+    .student-id-card-print footer { justify-content: space-between; background: var(--school-surface-2); color: var(--school-muted); font-size: .66rem; border-top: 1px solid var(--school-line); }
+    @@media print { .school-header, .school-navigation, .school-footer, .no-print { display: none !important; } .school-shell .school-content { padding: 0; } .student-id-card-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: .45rem; } .student-id-card-print { break-inside: avoid; box-shadow: none; background: #fff; color: #102c3b; } }
 </style>

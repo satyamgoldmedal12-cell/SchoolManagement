@@ -1,8 +1,89 @@
 @{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Home";
+    var displayName = User.Identity?.Name ?? "Member";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome to School Management</h1>
-    <p>You are signed in as <strong>@User.Identity?.Name</strong>.</p>
+<section class="school-hero mb-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div>
+            <span class="school-hero-badge mb-3">
+                <i class="bi bi-stars" aria-hidden="true"></i>
+                G S M School Workspace
+            </span>
+            <h1 class="h2 mb-2">Welcome back, @displayName</h1>
+            <p class="text-muted mb-0">Manage admissions, daily academics, fee collections, and campus operations from one unified workspace.</p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+            <a asp-controller="Students" asp-action="Index" class="btn btn-primary d-inline-flex align-items-center gap-2">
+                <i class="bi bi-people-fill" aria-hidden="true"></i>
+                <span>Students</span>
+            </a>
+            <a asp-controller="Profile" asp-action="Index" class="btn btn-outline-secondary d-inline-flex align-items-center gap-2">
+                <i class="bi bi-palette" aria-hidden="true"></i>
+                <span>Customize Theme</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<div class="mb-3 d-flex justify-content-between align-items-center">
+    <h2 class="h5 mb-0">Quick Access</h2>
+    <span class="text-muted small">Use the sidebar or jump straight into a module</span>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-6 col-xl-4">
+        <a asp-controller="Students" asp-action="Index" class="card school-action-card h-100 text-decoration-none">
+            <div class="card-body p-4">
+                <div class="school-action-icon"><i class="bi bi-mortarboard" aria-hidden="true"></i></div>
+                <h3 class="h5 mb-2">Student Directory</h3>
+                <p class="text-muted small mb-0">View student profiles, new admissions, batch promotions, and printable ID cards.</p>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-6 col-xl-4">
+        <a asp-controller="DailyOperations" asp-action="Index" class="card school-action-card h-100 text-decoration-none">
+            <div class="card-body p-4">
+                <div class="school-action-icon"><i class="bi bi-clipboard-check" aria-hidden="true"></i></div>
+                <h3 class="h5 mb-2">Daily Operations</h3>
+                <p class="text-muted small mb-0">Record attendance, assign homework, organize timetables, exams, and marks.</p>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-6 col-xl-4">
+        <a asp-controller="AcademicSetup" asp-action="Index" class="card school-action-card h-100 text-decoration-none">
+            <div class="card-body p-4">
+                <div class="school-action-icon"><i class="bi bi-calendar-range" aria-hidden="true"></i></div>
+                <h3 class="h5 mb-2">Academic Setup</h3>
+                <p class="text-muted small mb-0">Configure academic years, class sections, and subject assignments.</p>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-6 col-xl-4">
+        <a asp-controller="Finance" asp-action="FeeCollection" class="card school-action-card h-100 text-decoration-none">
+            <div class="card-body p-4">
+                <div class="school-action-icon"><i class="bi bi-cash-coin" aria-hidden="true"></i></div>
+                <h3 class="h5 mb-2">Fee Collection</h3>
+                <p class="text-muted small mb-0">Track student dues, collect payments, and issue fee receipts.</p>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-6 col-xl-4">
+        <a asp-controller="AdminSetup" asp-action="Index" class="card school-action-card h-100 text-decoration-none">
+            <div class="card-body p-4">
+                <div class="school-action-icon"><i class="bi bi-shield-lock" aria-hidden="true"></i></div>
+                <h3 class="h5 mb-2">Admin Setup</h3>
+                <p class="text-muted small mb-0">Manage users, roles, page permissions, and review login history.</p>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-6 col-xl-4">
+        <a asp-controller="Profile" asp-action="Index" class="card school-action-card h-100 text-decoration-none">
+            <div class="card-body p-4">
+                <div class="school-action-icon"><i class="bi bi-person-gear" aria-hidden="true"></i></div>
+                <h3 class="h5 mb-2">My Profile &amp; Theme</h3>
+                <p class="text-muted small mb-0">Update your profile photo, contact details, and switch between 5 color modes.</p>
+            </div>
+        </a>
+    </div>
 </div>

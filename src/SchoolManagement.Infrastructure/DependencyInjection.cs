@@ -64,6 +64,7 @@ public static class DependencyInjection
         services.AddScoped<IAdminSetupRepository, AdminSetupRepository>();
         services.AddScoped<IDailyOperationsRepository, DailyOperationsRepository>();
         services.AddScoped<IFinanceRepository, FinanceRepository>();
+        services.AddScoped<IReportCommunicationRepository, ReportCommunicationRepository>();
         services.AddScoped<IPageRepository, PageRepository>();
         services.AddScoped<IStudentRepository, StudentRepository>();
         services.AddScoped<PageInRoleRepository>();

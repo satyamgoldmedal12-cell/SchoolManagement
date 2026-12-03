@@ -37,6 +37,14 @@ public class SmtpEmailSender : IEmailSender
         await SendMessageAsync(message);
     }
 
+    public async Task SendAsync(string email, string name, string subject, string textBody, string htmlBody)
+    {
+        var message = CreateMessage(email, name);
+        message.Subject = subject;
+        message.Body = new BodyBuilder { TextBody = textBody, HtmlBody = htmlBody }.ToMessageBody();
+        await SendMessageAsync(message);
+    }
+
     public async Task SendPasswordLinkAsync(string email, string name, string url, bool invitation)
     {
         var message = CreateMessage(email, name);
