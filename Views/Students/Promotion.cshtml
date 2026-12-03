@@ -1,0 +1,117 @@
+@model StudentBatchPromotionViewModel
+@{
+    ViewData["Title"] = "Student Promotion";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+    <div>
+        <h1 class="h3 mb-1">Student Promotion & Transfer</h1>
+        <p class="text-muted mb-0">Select a current class, then promote active students or mark them as transferred.</p>
+    </div>
+    <a asp-action="Index" class="btn btn-outline-secondary">Back to Students</a>
+</div>
+
+<form method="get" class="card shadow-sm border-0 mb-4">
+    <div class="card-body row g-3 align-items-end">
+        <div class="col-md-6">
+            <label class="form-label" for="fromClassId">Current class</label>
+            <select class="form-select" id="fromClassId" name="fromClassId">
+                <option value="">Choose a class</option>
+                @foreach (var schoolClass in Model.Classes)
+                {
+                    if (schoolClass.Slno == Model.FromClassId)
+                    {
+                        <option value="@schoolClass.Slno" selected>@schoolClass.ClassName</option>
+                    }
+                    else
+                    {
+                        <option value="@schoolClass.Slno">@schoolClass.ClassName</option>
+                    }
+                }
+            </select>
+        </div>
+        <div class="col-md-3"><button type="submit" class="btn btn-primary w-100">Load students</button></div>
+    </div>
+</form>
+
+@if (Model.FromClassId > 0)
+{
+    <form asp-action="Promotion" method="post">
+        <input asp-for="FromClassId" type="hidden" />
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+        <div class="card shadow-sm border-0 mb-4">
+            <div class="card-body">
+                <div class="row g-3 align-items-end">
+                    <div class="col-md-4">
+                        <label asp-for="MovementType" class="form-label"></label>
+                        <select asp-for="MovementType" class="form-select" id="movementType">
+                            <option value="Promotion">Promote to next class</option>
+                            <option value="Transfer">Mark as transferred</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4" id="nextClassGroup">
+                        <label asp-for="ToClassId" class="form-label"></label>
+                        <select asp-for="ToClassId" class="form-select">
+                            <option value="">Choose next class</option>
+                            @foreach (var schoolClass in Model.Classes.Where(item => item.Slno != Model.FromClassId))
+                            {
+                                <option value="@schoolClass.Slno">@schoolClass.ClassName</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label asp-for="EffectiveDate" class="form-label"></label>
+                        <input asp-for="EffectiveDate" type="date" class="form-control" />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                    <div><h2 class="h5 mb-1">Active students</h2><p class="text-muted small mb-0">@Model.Students.Count student(s) found in the selected class.</p></div>
+                    <button class="btn btn-sm btn-outline-secondary" type="button" id="selectAll">Select all</button>
+                </div>
+                @if (Model.Students.Count == 0)
+                {
+                    <p class="text-muted mb-0">No active students found in this class.</p>
+                }
+                else
+                {
+                    <div class="table-responsive"><table class="table align-middle mb-0"><thead><tr><th><span class="visually-hidden">Select</span></th><th>Admission no.</th><th>Student</th><th>Roll no.</th><th>Mobile</th><th>Guardian</th></tr></thead><tbody>
+                    @foreach (var student in Model.Students)
+                    {
+                        <tr><td><input class="form-check-input student-choice" type="checkbox" name="SelectedStudentSlnos" value="@student.Slno" checked="@Model.SelectedStudentSlnos.Contains(student.Slno)" /></td><td>@student.AdmissionNo</td><td>@student.FullName</td><td>@student.RollNo</td><td>@student.MobileNumber</td><td>@student.PrimaryGuardianName</td></tr>
+                    }
+                    </tbody></table></div>
+                    <div class="text-end mt-4"><button class="btn btn-success" type="submit" id="submitMovement">Promote selected students</button></div>
+                }
+            </div>
+        </div>
+    </form>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        (() => {
+            const type = document.getElementById('movementType');
+            const nextClass = document.getElementById('nextClassGroup');
+            const submit = document.getElementById('submitMovement');
+            const update = () => {
+                const transfer = type?.value === 'Transfer';
+                nextClass?.classList.toggle('d-none', transfer);
+                if (submit) submit.textContent = transfer ? 'Transfer selected students' : 'Promote selected students';
+            };
+            type?.addEventListener('change', update); update();
+
+            document.getElementById('selectAll')?.addEventListener('click', () => {
+                const boxes = [...document.querySelectorAll('.student-choice')];
+                const select = boxes.some(box => !box.checked);
+                boxes.forEach(box => box.checked = select);
+            });
+        })();
+    </script>
+}

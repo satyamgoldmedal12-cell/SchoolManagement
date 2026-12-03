@@ -1,0 +1,16 @@
+@model GuardianInput
+@{
+    var prefix = ViewData["Prefix"] as string ?? string.Empty;
+    var title = ViewData["Title"] as string ?? "Guardian";
+}
+<div class="col-12 col-xl-4">
+    <div class="guardian-card h-100">
+        <h3 class="h6">@title</h3>
+        <input type="hidden" name="@(prefix + ".RelationshipType")" value="@Model.RelationshipType" />
+        <div class="mb-2"><label class="form-label" for="@(prefix + "-GuardianName")">Name</label><input class="form-control" id="@(prefix + "-GuardianName")" name="@(prefix + ".GuardianName")" value="@Model.GuardianName" /></div>
+        <div class="mb-2"><label class="form-label" for="@(prefix + "-MobileNumber")">Mobile number</label><input class="form-control" id="@(prefix + "-MobileNumber")" name="@(prefix + ".MobileNumber")" value="@Model.MobileNumber" /></div>
+        <div class="mb-2"><label class="form-label" for="@(prefix + "-Email")">Email</label><input type="email" class="form-control" id="@(prefix + "-Email")" name="@(prefix + ".Email")" value="@Model.Email" /></div>
+        <div class="mb-2"><label class="form-label" for="@(prefix + "-Occupation")">Occupation</label><input class="form-control" id="@(prefix + "-Occupation")" name="@(prefix + ".Occupation")" value="@Model.Occupation" /></div>
+        <div class="row g-2 align-items-end"><div class="col-8"><label class="form-label" for="@(prefix + "-AnnualIncome")">Annual income</label><input type="number" min="0" step="0.01" class="form-control" id="@(prefix + "-AnnualIncome")" name="@(prefix + ".AnnualIncome")" value="@Model.AnnualIncome" /></div><div class="col-4 pb-2"><div class="form-check"><input class="form-check-input" type="checkbox" id="@(prefix + "-IsPrimaryContact")" name="@(prefix + ".IsPrimaryContact")" value="true" @(Model.IsPrimaryContact ? "checked" : "") /><input type="hidden" name="@(prefix + ".IsPrimaryContact")" value="false" /><label class="form-check-label" for="@(prefix + "-IsPrimaryContact")">Primary</label></div></div></div>
+    </div>
+</div>

@@ -38,7 +38,7 @@ public class RolesController : BaseController
             return View(model);
         }
 
-        var result = await _catalogService.CreateRoleAsync(model.Name, CurrentUserId);
+        var result = await _catalogService.CreateRoleAsync(model.Name, CurrentUserSlno);
         if (!result.Succeeded)
         {
             AddModelErrors(result);

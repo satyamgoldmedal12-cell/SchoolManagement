@@ -1,0 +1,33 @@
+@using DevExtreme.AspNet.Mvc
+@model IReadOnlyList<AcademicYear>
+@{
+    ViewData["Title"] = "Academic Years";
+}
+
+@section GridAssets { <partial name="_DevExtremeGridAssets" /> }
+
+<div class="d-flex justify-content-between align-items-start mb-4">
+    <div><h1 class="h3 mb-1">Academic Years</h1><p class="text-muted mb-0">Only one academic year can be active at a time.</p></div>
+    <a asp-action="Index" class="btn btn-outline-secondary">Academic Setup</a>
+</div>
+
+@if (ViewData["CanAdd"] is true)
+{
+    <form asp-action="AcademicYears" method="post" class="card shadow-sm border-0 mb-4">
+        <div class="card-body"><div class="row g-3 align-items-end">
+            <div class="col-md-3"><label class="form-label" for="AcademicYearName">Academic year</label><input class="form-control" id="AcademicYearName" name="AcademicYearName" maxlength="9" placeholder="2026-27" required pattern="\d{4}-\d{2}" /></div>
+            <div class="col-md-3"><label class="form-label" for="StartDate">Start date</label><input class="form-control" id="StartDate" name="StartDate" type="date" value="@IndianTime.Today.ToString("yyyy-MM-dd")" required /></div>
+            <div class="col-md-3"><label class="form-label" for="EndDate">End date</label><input class="form-control" id="EndDate" name="EndDate" type="date" value="@IndianTime.Today.AddYears(1).AddDays(-1).ToString("yyyy-MM-dd")" required /></div>
+            <div class="col-md-2"><div class="form-check mb-2"><input class="form-check-input" id="IsActive" name="IsActive" type="checkbox" value="true" checked /><label class="form-check-label" for="IsActive">Set active</label></div></div>
+            <div class="col-md-1"><button class="btn btn-primary w-100" type="submit">Add</button></div>
+        </div></div>
+    </form>
+}
+
+@(Html.DevExtreme().DataGrid<AcademicYear>().ID("academicYearsGrid").DataSource(Model).KeyExpr("AcademicYearId").ShowBorders(true).RowAlternationEnabled(true).NoDataText("No academic years added yet.").SearchPanel(p => p.Visible(true).Placeholder("Search academic years")).Columns(columns =>
+{
+    columns.AddFor(m => m.AcademicYearName).Caption("Academic Year");
+    columns.AddFor(m => m.StartDate).Caption("Start Date").DataType(GridColumnDataType.Date).Format("dd MMM yyyy");
+    columns.AddFor(m => m.EndDate).Caption("End Date").DataType(GridColumnDataType.Date).Format("dd MMM yyyy");
+    columns.AddFor(m => m.IsActive).Caption("Active");
+}))

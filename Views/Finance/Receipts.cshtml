@@ -1,0 +1,4 @@
+@model IReadOnlyList<FeeReceipt>
+@{ ViewData["Title"]="Fee Receipts"; }
+<div class="d-flex justify-content-between align-items-start mb-4"><div><h1 class="h3 mb-1">Fee Receipts</h1><p class="text-muted mb-0">All recorded fee collection receipts.</p></div><a asp-action="FeeCollection" class="btn btn-primary">Collect Fee</a></div>
+<div class="card shadow-sm border-0"><div class="card-body"><div class="table-responsive"><table class="table align-middle mb-0"><thead><tr><th>Receipt</th><th>Date</th><th>Student</th><th>Mode</th><th>Amount</th><th></th></tr></thead><tbody>@foreach(var item in Model){<tr><td>@item.ReceiptNo</td><td>@item.PaymentDate.ToString("dd MMM yyyy")</td><td>@item.AdmissionNo - @item.StudentName</td><td>@item.PaymentMode</td><td>₹ @item.TotalAmount.ToString("N2")</td><td><a asp-action="Receipt" asp-route-id="@item.PaymentId" class="btn btn-sm btn-outline-primary">View</a></td></tr>}</tbody></table></div></div></div>

@@ -42,7 +42,7 @@ public class UsersController : BaseController
 
         var command = new CreateUserCommand(
             model.FullName, model.Email, model.PhoneNumber, model.DesignationId.GetValueOrDefault());
-        var result = await _userService.CreateAsync(command, CurrentUserId);
+        var result = await _userService.CreateAsync(command, CurrentUserSlno);
 
         if (!result.Succeeded)
         {
@@ -57,7 +57,7 @@ public class UsersController : BaseController
     [HttpPost]
     public async Task<IActionResult> SendPasswordLink(string id)
     {
-        var result = await _userService.SendAccessEmailAsync(id, CurrentUserId);
+        var result = await _userService.SendAccessEmailAsync(id, CurrentUserSlno);
         ShowResultMessage(result, "Login email sent successfully.");
         return RedirectToAction(nameof(Index));
     }
@@ -71,7 +71,7 @@ public class UsersController : BaseController
         }
 
         var result = await _userService.SetActiveAsync(
-            model.Id, model.Active.GetValueOrDefault(), model.RowVersion, CurrentUserId);
+            model.Id, model.Active.GetValueOrDefault(), model.RowVersion, CurrentUserSlno);
         ShowResultMessage(result, "User status updated. Previous sessions and links are invalidated.");
         return RedirectToAction(nameof(Index));
     }

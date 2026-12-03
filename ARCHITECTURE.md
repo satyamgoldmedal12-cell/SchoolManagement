@@ -1,21 +1,16 @@
 # Code structure
 
-The app has one MVC project and a separate test project. Each folder has one clear job.
+The application follows a Clean Architecture layout across targeted projects. Each project and folder has one clear responsibility.
 
 ```text
-SchoolManagement/
-  Controllers/      Requests, form validation, redirects and responses
-  Models/           User/role/designation models, view models, DTOs and settings
-  Interfaces/       Service and repository contracts, one interface per file
-  Services/         Login, user registration, email and business rules
-  Repositories/     Database reads and writes
-  Data/             SQL connection factory, shared transactions and SQL schema setup
-  Configuration/    Dependency injection, cookies and security options
-  Views/            Razor pages
-  ClientApp/        React components and Tailwind source
-  wwwroot/          Bootstrap and built frontend assets
-  Database/         SQL setup and upgrade scripts
-  tests/            Integration tests
+SchoolManagement.slnx
+├── src/
+│   ├── SchoolManagement.Domain/          Entities, enums, constants (ApplicationUser, ApplicationRole, etc.)
+│   ├── SchoolManagement.Application/     Interfaces, business services, DTOs, ViewModels, icon catalogs
+│   └── SchoolManagement.Infrastructure/  Dapper repositories, Identity stores, SQL session, MailKit, SkiaSharp
+├── SchoolManagement.csproj               Controllers, Razor Views, ClientApp (React), static assets, Program.cs
+├── Database/                             SQL setup and upgrade scripts
+└── tests/                                Integration tests
 ```
 
 ## How a request flows
@@ -33,6 +28,23 @@ flowchart LR
 Controllers handle HTTP. Services decide what to do. Repositories read/write data.
 Dependency injection connects each interface to its implementation in
 `Configuration/ServiceRegistration.cs`. Controllers have no SQL or SMTP calls.
+
+## Simple coding pattern
+
+Use this same pattern for every new module and while editing an existing module:
+
+```text
+Controller  → validates request, gets current user, returns View/Redirect
+Service     → validates business rules and calls one repository interface
+Repository  → calls Dapper stored procedures and maps database errors to OperationResult
+SQL         → validates database integrity and returns only the required result
+```
+
+- Name asynchronous methods with the `Async` suffix: `CreateClassAsync`.
+- Use singular names for a repository interface and class: `ISubjectRepository` / `SubjectRepository`.
+- Pass anonymous objects to Dapper for ordinary stored-procedure parameters; use `DynamicParameters` only when an explicit SQL type or output parameter is required.
+- Keep one focused public method per use case. Do not retain duplicate overloads that are no longer called.
+- Return `OperationResult` for create/update/delete work so controllers show safe, user-friendly errors.
 
 ### Controller style
 

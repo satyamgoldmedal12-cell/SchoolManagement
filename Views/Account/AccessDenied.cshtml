@@ -2,13 +2,19 @@
     ViewData["Title"] = "Page not accessible";
 }
 
-<section class="row justify-content-center py-4 py-md-5" aria-labelledby="access-denied-title">
-    <div class="col-sm-10 col-xl-7">
-        <div class="border rounded-3 bg-light p-4 p-md-5">
-            <i class="fi fi-rr-lock text-secondary fs-3" aria-hidden="true"></i>
-            <h1 id="access-denied-title" class="h3 mt-2">Page not accessible</h1>
-            <p class="text-muted mb-4">You do not have permission to access this page. Contact your administrator if you need access.</p>
-            <a asp-controller="Home" asp-action="Index" class="btn btn-primary">Back to Home</a>
+<section class="access-denied" aria-labelledby="access-denied-title">
+    <div class="access-denied-copy">
+        <h1 id="access-denied-title">Page not accessible</h1>
+        <p>Your account doesn’t have permission to view this page. Contact your school administrator to request access.</p>
+        <a asp-controller="Home" asp-action="Index" class="btn access-denied-home">
+            <i class="fi fi-rr-arrow-left" aria-hidden="true"></i>
+            Back to Home
+        </a>
+    </div>
+    <div class="access-denied-visual" aria-hidden="true">
+        <div class="access-denied-emblem">
+            <i class="fi fi-rr-shield"></i>
+            <i class="fi fi-rr-lock"></i>
         </div>
     </div>
 </section>

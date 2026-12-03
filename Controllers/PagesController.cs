@@ -1,5 +1,4 @@
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using SchoolManagement.Interfaces.ServiceInterfaces;
 using SchoolManagement.Models;
@@ -10,12 +9,10 @@ namespace SchoolManagement.Controllers;
 public sealed class PagesController : BaseController
 {
     private readonly IPageService _pages;
-    private readonly UserManager<ApplicationUser> _userManager;
 
-    public PagesController(IPageService pages, UserManager<ApplicationUser> userManager)
+    public PagesController(IPageService pages)
     {
         _pages = pages;
-        _userManager = userManager;
     }
 
     [HttpGet]
@@ -81,13 +78,13 @@ public sealed class PagesController : BaseController
     [HttpPost, ActionName(nameof(Delete))]
     public async Task<IActionResult> ConfirmDelete(int id, string? rowVersion, CancellationToken cancellationToken)
     {
-        var user = await _userManager.GetUserAsync(User);
-        if (user is null || user.slno <= 0)
+        int userSlno = await GetCurrentUserSlnoAsync(cancellationToken);
+        if (userSlno <= 0)
         {
             return Forbid();
         }
 
-        var result = await _pages.DeleteAsync(id, rowVersion, user.slno, cancellationToken);
+        var result = await _pages.DeleteAsync(id, rowVersion, userSlno, cancellationToken);
         ShowResultMessage(result, "Module path deleted.");
         return RedirectToAction(nameof(Index));
     }
@@ -96,13 +93,13 @@ public sealed class PagesController : BaseController
     {
         if (ModelState.IsValid)
         {
-            var user = await _userManager.GetUserAsync(User);
-            if (user is null || user.slno <= 0)
+            int userSlno = await GetCurrentUserSlnoAsync(cancellationToken);
+            if (userSlno <= 0)
             {
                 return Forbid();
             }
 
-            var result = await _pages.CreateAsync(page, user.slno, cancellationToken);
+            var result = await _pages.CreateAsync(page, userSlno, cancellationToken);
             if (result.Succeeded)
             {
                 ShowResultMessage(result, page.PathId == 0 ? "Module path added." : "Module path updated.");

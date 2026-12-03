@@ -10,20 +10,49 @@
 }
 
 <div class="d-flex justify-content-between mb-3">
-    <h1 class="h3">Classes</h1>
+    <div>
+        <h1 class="h3 mb-1">Classes</h1>
+        <p class="text-muted mb-0">Manage school classes and grade levels</p>
+    </div>
     @if (ViewData["CanAdd"] is true)
     {
-        <a asp-action="Create" class="btn btn-primary">Add class</a>
+        <div>
+            <a asp-action="Create" class="btn btn-primary">
+                <i class="bi bi-plus-lg me-1"></i>Add Class
+            </a>
+        </div>
     }
 </div>
 
-@(Html.DevExtreme().DataGrid()
+@(Html.DevExtreme().DataGrid<Classes>()
     .ID("classesGrid")
     .DataSource(Model)
+    .KeyExpr("Slno")
     .ShowBorders(true)
     .RowAlternationEnabled(true)
     .NoDataText("No classes added yet.")
-    .SearchPanel(search => search.Visible(true).Placeholder("Search classes"))
+    .SearchPanel(search => search.Visible(true).Placeholder("Search classes..."))
     .Paging(paging => paging.PageSize(20))
     .Pager(pager => pager.Visible(true).ShowInfo(true).ShowNavigationButtons(true))
-    .Columns(columns => columns.Add().DataField("ClassName").Caption("Class name")))
+    .Columns(columns =>
+    {
+        columns.AddFor(m => m.Slno)
+            .Caption("Sr. No.")
+            .Width(90)
+            .Alignment(HorizontalAlignment.Center);
+
+        columns.AddFor(m => m.ClassName)
+            .Caption("Class Name");
+
+        columns.Add()
+            .Caption("Actions")
+            .Width(110)
+            .Alignment(HorizontalAlignment.Center)
+            .AllowFiltering(false)
+            .AllowSorting(false)
+            .CellTemplate(@<text>
+                <a href="@Url.Action("Edit", "Classes")/<%- data.Slno %>" class="btn btn-sm btn-outline-primary py-0 px-2" title="Edit Class">
+                    <i class="bi bi-pencil me-1"></i>Edit
+                </a>
+            </text>);
+    }))

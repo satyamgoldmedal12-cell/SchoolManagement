@@ -1,0 +1,16 @@
+@using System.Security.Claims
+@inject SchoolManagement.Services.ProfilePhotoStore Photos
+@{
+    var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+}
+
+<span class="school-profile-avatar" aria-hidden="true">
+    @if (userId is not null && Photos.Exists(userId))
+    {
+        <img src="@Url.Action("Photo", "Profile")" alt="" />
+    }
+    else
+    {
+        <i class="fi fi-rr-user"></i>
+    }
+</span>

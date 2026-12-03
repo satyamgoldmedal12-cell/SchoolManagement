@@ -1,0 +1,43 @@
+.profile-page {
+  max-width: 42rem;
+}
+
+.profile-page ::deep .profile-form {
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--school-line);
+  border-radius: .9rem;
+  background: #fff;
+}
+
+.profile-page ::deep .profile-photo-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.profile-photo-preview {
+  --profile-avatar-size: 5rem;
+}
+
+.profile-photo-fields {
+  flex: 1 1 13rem;
+  min-width: 0;
+}
+
+.profile-email {
+  padding-bottom: 1rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid var(--school-line);
+  overflow-wrap: anywhere;
+}
+
+.profile-email dt {
+  margin-bottom: .35rem;
+  font-weight: 600;
+}
+
+.profile-email dd {
+  margin: 0;
+  color: #4d6269;
+}

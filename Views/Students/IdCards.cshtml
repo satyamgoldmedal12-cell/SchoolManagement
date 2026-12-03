@@ -1,0 +1,90 @@
+@model IReadOnlyList<StudentSummaryDto>
+@{
+    ViewData["Title"] = "Student ID Cards";
+    var classes = ViewBag.Classes as IReadOnlyList<Classes> ?? [];
+    var selectedClassId = ViewBag.SelectedClassId?.ToString();
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4 no-print">
+    <div>
+        <h1 class="h3 mb-1">Student ID Cards</h1>
+        <p class="text-muted mb-0">Only active students are included.</p>
+    </div>
+    <div class="d-flex gap-2">
+        <button type="button" class="btn btn-primary" onclick="window.print()"><i class="bi bi-printer me-1"></i>Print cards</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Back to directory</a>
+    </div>
+</div>
+
+<form method="get" class="card shadow-sm border-0 mb-4 no-print">
+    <div class="card-body d-flex flex-wrap align-items-end gap-3">
+        <div style="min-width: 15rem">
+            <label class="form-label" for="idCardClass">Class</label>
+            <select class="form-select" id="idCardClass" name="classId">
+                <option value="">All classes</option>
+                @foreach (var schoolClass in classes)
+                {
+                    if (selectedClassId == schoolClass.Slno.ToString())
+                    {
+                        <option value="@schoolClass.Slno" selected>@schoolClass.ClassName</option>
+                    }
+                    else
+                    {
+                        <option value="@schoolClass.Slno">@schoolClass.ClassName</option>
+                    }
+                }
+            </select>
+        </div>
+        <button type="submit" class="btn btn-outline-primary">Show cards</button>
+    </div>
+</form>
+
+@if (Model.Count == 0)
+{
+    <div class="alert alert-info">No active students are available for ID cards.</div>
+}
+else
+{
+    <div class="student-id-card-grid">
+        @foreach (var student in Model)
+        {
+            <article class="student-id-card-print">
+                <header>
+                    <div class="student-id-mark"><i class="bi bi-mortarboard-fill"></i></div>
+                    <div><strong>School Management</strong><small>Student Identity Card</small></div>
+                </header>
+                <div class="student-id-body">
+                    <div class="student-id-avatar">@(string.IsNullOrWhiteSpace(student.FullName) ? "S" : student.FullName[..1].ToUpperInvariant())</div>
+                    <div class="min-w-0">
+                        <h2>@student.FullName</h2>
+                        <dl>
+                            <div><dt>Admission No.</dt><dd>@student.AdmissionNo</dd></div>
+                            <div><dt>Class</dt><dd>@(string.IsNullOrWhiteSpace(student.ClassName) ? "Not assigned" : student.ClassName)</dd></div>
+                            <div><dt>Roll No.</dt><dd>@(student.RollNo?.ToString() ?? "Not assigned")</dd></div>
+                            <div><dt>Mobile</dt><dd>@student.MobileNumber</dd></div>
+                        </dl>
+                    </div>
+                </div>
+                <footer><span>Guardian: @(student.PrimaryGuardianName ?? "Not recorded")</span><span>ID #@student.Slno</span></footer>
+            </article>
+        }
+    </div>
+}
+
+<style>
+    .student-id-card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: 1rem; }
+    .student-id-card-print { overflow: hidden; border: 1px solid #b9d8d1; border-radius: .85rem; background: #fff; box-shadow: 0 .2rem .8rem rgba(16,44,59,.1); }
+    .student-id-card-print header, .student-id-card-print footer { display: flex; align-items: center; gap: .55rem; padding: .65rem .8rem; background: #126b5f; color: #fff; }
+    .student-id-card-print header strong, .student-id-card-print header small { display: block; }
+    .student-id-card-print header small { color: #d4f1e8; font-size: .7rem; }
+    .student-id-mark, .student-id-avatar { display: grid; place-items: center; }
+    .student-id-mark { width: 1.85rem; height: 1.85rem; border-radius: .45rem; background: #d9f4ec; color: #126b5f; }
+    .student-id-body { display: grid; grid-template-columns: 4.75rem minmax(0,1fr); gap: .8rem; padding: .95rem; }
+    .student-id-avatar { width: 4.75rem; height: 5.75rem; border-radius: .55rem; background: #e1f1ed; color: #126b5f; font-size: 1.8rem; font-weight: 750; }
+    .student-id-body h2 { margin: 0 0 .6rem; overflow: hidden; font-size: 1rem; text-overflow: ellipsis; white-space: nowrap; }
+    .student-id-body dl { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .45rem; margin: 0; }
+    .student-id-body dt { color: #63767c; font-size: .64rem; font-weight: 700; text-transform: uppercase; }
+    .student-id-body dd { margin: .1rem 0 0; overflow-wrap: anywhere; font-size: .75rem; }
+    .student-id-card-print footer { justify-content: space-between; background: #f0f7f5; color: #46626a; font-size: .66rem; }
+    @@media print { .school-header, .school-navigation, .school-footer, .no-print { display: none !important; } .school-shell .school-content { padding: 0; } .student-id-card-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: .45rem; } .student-id-card-print { break-inside: avoid; box-shadow: none; } }
+</style>

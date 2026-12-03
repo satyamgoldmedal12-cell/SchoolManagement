@@ -10,6 +10,13 @@
                 <span>Home</span>
             </a>
         </li>
+        <li>
+            <a class="school-menu-link" asp-controller="Profile" asp-action="Index"
+               aria-current="@(ViewContext.RouteData.Values["controller"] as string == "Profile" ? "page" : null)">
+                <i class="fi fi-rr-user" aria-hidden="true"></i>
+                <span>My Profile</span>
+            </a>
+        </li>
         @foreach (var page in Model.Pages)
         {
             <partial name="_MenuItem" model="page" />

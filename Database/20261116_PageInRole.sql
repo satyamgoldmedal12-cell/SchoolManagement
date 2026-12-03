@@ -122,7 +122,7 @@ BEGIN
     DECLARE @UserId INT = CASE WHEN @Type = 1 THEN @TargetId ELSE 0 END,
             @DesignationId INT = CASE WHEN @Type = 2 THEN @TargetId ELSE 0 END,
             @ActorSerial INT, @PageSettingId INT, @CurrentVersion BINARY(8), @CurrentType INT,
-            @LastLogNo BIGINT = 0, @Now DATETIME = GETUTCDATE();
+            @LastLogNo BIGINT = 0, @Now DATETIME = DATEADD(MINUTE, 330, GETUTCDATE());
     DECLARE @ExpectedVersion BINARY(8) = TRY_CONVERT(BINARY(8), @RowVersion, 2);
     DECLARE @Saved TABLE ([RowVersion] BINARY(8));
 

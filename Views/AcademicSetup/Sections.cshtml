@@ -1,0 +1,32 @@
+@using DevExtreme.AspNet.Mvc
+@model ClassSectionPageViewModel
+@{
+    ViewData["Title"] = "Class Sections";
+}
+
+@section GridAssets { <partial name="_DevExtremeGridAssets" /> }
+
+<div class="d-flex justify-content-between align-items-start mb-4">
+    <div><h1 class="h3 mb-1">Class Sections</h1><p class="text-muted mb-0">Example: create A and B under 1 Class.</p></div>
+    <a asp-action="Index" class="btn btn-outline-secondary">Academic Setup</a>
+</div>
+
+@if (ViewData["CanAdd"] is true)
+{
+    <form asp-action="Sections" method="post" class="card shadow-sm border-0 mb-4">
+        <div class="card-body"><div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div><div class="row g-3 align-items-end">
+            <div class="col-md-5"><label asp-for="NewSection.ClassId" class="form-label"></label><select asp-for="NewSection.ClassId" class="form-select"><option value="">Choose a class</option>@foreach (var schoolClass in Model.Classes) { <option value="@schoolClass.Slno">@schoolClass.ClassName</option> }</select><span asp-validation-for="NewSection.ClassId" class="text-danger"></span></div>
+            <div class="col-md-5"><label asp-for="NewSection.SectionName" class="form-label"></label><input asp-for="NewSection.SectionName" class="form-control" placeholder="A" maxlength="50" /><span asp-validation-for="NewSection.SectionName" class="text-danger"></span></div>
+            <div class="col-md-2"><button class="btn btn-primary w-100" type="submit">Add section</button></div>
+        </div></div>
+    </form>
+}
+
+@(Html.DevExtreme().DataGrid<ClassSection>().ID("sectionsGrid").DataSource(Model.Sections).KeyExpr("SectionId").ShowBorders(true).RowAlternationEnabled(true).NoDataText("No sections added yet.").SearchPanel(p => p.Visible(true).Placeholder("Search class or section")).Columns(columns =>
+{
+    columns.AddFor(m => m.ClassName).Caption("Class");
+    columns.AddFor(m => m.SectionName).Caption("Section");
+    columns.AddFor(m => m.IsActive).Caption("Active");
+}))
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

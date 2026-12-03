@@ -1,4 +1,9 @@
 <Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SchoolManagement.Domain/SchoolManagement.Domain.csproj" />
+    <Project Path="src/SchoolManagement.Application/SchoolManagement.Application.csproj" />
+    <Project Path="src/SchoolManagement.Infrastructure/SchoolManagement.Infrastructure.csproj" />
+  </Folder>
   <Project Path="SchoolManagement.csproj" />
   <Folder Name="/tests/">
     <Project Path="tests/SchoolManagement.Tests/SchoolManagement.Tests.csproj" />

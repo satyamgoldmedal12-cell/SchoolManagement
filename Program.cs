@@ -32,6 +32,58 @@ builder.Services.AddAuthorization(options =>
         .AddRequirements(new PageAccessRequirement(RequireAdd: false)));
     options.AddPolicy(PageAccessRequirement.AddPolicy, policy => policy.RequireAuthenticatedUser()
         .AddRequirements(new PageAccessRequirement(RequireAdd: true)));
+    options.AddPolicy(PageAccessRequirement.StudentDirectoryReadPolicy, policy => policy.RequireAuthenticatedUser()
+        .AddRequirements(new PageAccessRequirement(RequireAdd: false, Path: "/Students")));
+    options.AddPolicy(PageAccessRequirement.StudentAdmissionAddPolicy, policy => policy.RequireAuthenticatedUser()
+        .AddRequirements(new PageAccessRequirement(RequireAdd: true, Path: "/Students/Create")));
+    options.AddPolicy(PageAccessRequirement.StudentPromotionAddPolicy, policy => policy.RequireAuthenticatedUser()
+        .AddRequirements(new PageAccessRequirement(RequireAdd: true, Path: "/Students/Promotion")));
+    options.AddPolicy(PageAccessRequirement.StudentIdCardsReadPolicy, policy => policy.RequireAuthenticatedUser()
+        .AddRequirements(new PageAccessRequirement(RequireAdd: false, Path: "/Students/IdCards")));
+    options.AddPolicy(PageAccessRequirement.DailyAttendanceReadPolicy, policy => policy.RequireAuthenticatedUser()
+        .AddRequirements(new PageAccessRequirement(RequireAdd: false, Path: "/DailyOperations/Attendance")));
+    options.AddPolicy(PageAccessRequirement.DailyAttendanceAddPolicy, policy => policy.RequireAuthenticatedUser()
+        .AddRequirements(new PageAccessRequirement(RequireAdd: true, Path: "/DailyOperations/Attendance")));
+    options.AddPolicy(PageAccessRequirement.DailyHomeworkReadPolicy, policy => policy.RequireAuthenticatedUser()
+        .AddRequirements(new PageAccessRequirement(RequireAdd: false, Path: "/DailyOperations/Homework")));
+    options.AddPolicy(PageAccessRequirement.DailyHomeworkAddPolicy, policy => policy.RequireAuthenticatedUser()
+        .AddRequirements(new PageAccessRequirement(RequireAdd: true, Path: "/DailyOperations/Homework")));
+    options.AddPolicy(PageAccessRequirement.DailyTimetableReadPolicy, policy => policy.RequireAuthenticatedUser()
+        .AddRequirements(new PageAccessRequirement(RequireAdd: false, Path: "/DailyOperations/Timetable")));
+    options.AddPolicy(PageAccessRequirement.DailyTimetableAddPolicy, policy => policy.RequireAuthenticatedUser()
+        .AddRequirements(new PageAccessRequirement(RequireAdd: true, Path: "/DailyOperations/Timetable")));
+    options.AddPolicy(PageAccessRequirement.DailyExamsReadPolicy, policy => policy.RequireAuthenticatedUser()
+        .AddRequirements(new PageAccessRequirement(RequireAdd: false, Path: "/DailyOperations/Exams")));
+    options.AddPolicy(PageAccessRequirement.DailyExamsAddPolicy, policy => policy.RequireAuthenticatedUser()
+        .AddRequirements(new PageAccessRequirement(RequireAdd: true, Path: "/DailyOperations/Exams")));
+    options.AddPolicy(PageAccessRequirement.DailyMarksReadPolicy, policy => policy.RequireAuthenticatedUser()
+        .AddRequirements(new PageAccessRequirement(RequireAdd: false, Path: "/DailyOperations/Marks")));
+    options.AddPolicy(PageAccessRequirement.DailyMarksAddPolicy, policy => policy.RequireAuthenticatedUser()
+        .AddRequirements(new PageAccessRequirement(RequireAdd: true, Path: "/DailyOperations/Marks")));
+    options.AddPolicy(PageAccessRequirement.AcademicYearsReadPolicy, policy => policy.RequireAuthenticatedUser()
+        .AddRequirements(new PageAccessRequirement(RequireAdd: false, Path: "/AcademicSetup/AcademicYears")));
+    options.AddPolicy(PageAccessRequirement.AcademicYearsAddPolicy, policy => policy.RequireAuthenticatedUser()
+        .AddRequirements(new PageAccessRequirement(RequireAdd: true, Path: "/AcademicSetup/AcademicYears")));
+    options.AddPolicy(PageAccessRequirement.ClassSectionsReadPolicy, policy => policy.RequireAuthenticatedUser()
+        .AddRequirements(new PageAccessRequirement(RequireAdd: false, Path: "/AcademicSetup/Sections")));
+    options.AddPolicy(PageAccessRequirement.ClassSectionsAddPolicy, policy => policy.RequireAuthenticatedUser()
+        .AddRequirements(new PageAccessRequirement(RequireAdd: true, Path: "/AcademicSetup/Sections")));
+    options.AddPolicy(PageAccessRequirement.ClassSubjectsReadPolicy, policy => policy.RequireAuthenticatedUser()
+        .AddRequirements(new PageAccessRequirement(RequireAdd: false, Path: "/AcademicSetup/ClassSubjects")));
+    options.AddPolicy(PageAccessRequirement.ClassSubjectsAddPolicy, policy => policy.RequireAuthenticatedUser()
+        .AddRequirements(new PageAccessRequirement(RequireAdd: true, Path: "/AcademicSetup/ClassSubjects")));
+    options.AddPolicy(PageAccessRequirement.FeeStructureReadPolicy, policy => policy.RequireAuthenticatedUser()
+        .AddRequirements(new PageAccessRequirement(RequireAdd: false, Path: "/Finance/FeeStructure")));
+    options.AddPolicy(PageAccessRequirement.FeeStructureAddPolicy, policy => policy.RequireAuthenticatedUser()
+        .AddRequirements(new PageAccessRequirement(RequireAdd: true, Path: "/Finance/FeeStructure")));
+    options.AddPolicy(PageAccessRequirement.FeeCollectionReadPolicy, policy => policy.RequireAuthenticatedUser()
+        .AddRequirements(new PageAccessRequirement(RequireAdd: false, Path: "/Finance/FeeCollection")));
+    options.AddPolicy(PageAccessRequirement.FeeCollectionAddPolicy, policy => policy.RequireAuthenticatedUser()
+        .AddRequirements(new PageAccessRequirement(RequireAdd: true, Path: "/Finance/FeeCollection")));
+    options.AddPolicy(PageAccessRequirement.FeeDueReportReadPolicy, policy => policy.RequireAuthenticatedUser()
+        .AddRequirements(new PageAccessRequirement(RequireAdd: false, Path: "/Finance/DueReport")));
+    options.AddPolicy(PageAccessRequirement.FeeReceiptsReadPolicy, policy => policy.RequireAuthenticatedUser()
+        .AddRequirements(new PageAccessRequirement(RequireAdd: false, Path: "/Finance/Receipts")));
 
     options.AddPolicy("PasswordSetup", policy =>
     {

@@ -1,0 +1,194 @@
+@using DevExtreme.AspNet.Mvc
+
+@model IReadOnlyList<StudentSummaryDto>
+@{
+    ViewData["Title"] = "Student Information System";
+    var classes = ViewBag.Classes as IReadOnlyList<Classes> ?? [];
+    var selectedClassId = ViewBag.SelectedClassId?.ToString();
+    var selectedStatus = ViewBag.SelectedStatus?.ToString();
+}
+
+@section GridAssets {
+    <partial name="_DevExtremeGridAssets" />
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h1 class="h3 mb-0">Student Directory</h1>
+        <p class="text-muted small mb-0">Manage student admissions, profiles, and academic records.</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a asp-action="Promotion" class="btn btn-outline-success d-inline-flex align-items-center gap-1">
+            <i class="bi bi-arrow-left-right"></i>
+            <span>Promotion</span>
+        </a>
+        <a asp-action="IdCards" class="btn btn-outline-primary d-inline-flex align-items-center gap-1">
+            <i class="bi bi-person-vcard"></i>
+            <span>ID Cards</span>
+        </a>
+        @if (ViewData["CanAdd"] is true)
+        {
+            <a asp-action="Create" class="btn btn-primary d-inline-flex align-items-center gap-1">
+                <i class="bi bi-person-plus-fill"></i>
+                <span>New Admission</span>
+            </a>
+        }
+    </div>
+</div>
+
+<form method="get" class="card shadow-sm border-0 mb-4">
+    <div class="card-body">
+        <div class="row g-3 align-items-end">
+            <div class="col-md-5">
+                <label class="form-label" for="studentSearch">Search</label>
+                <input class="form-control" id="studentSearch" name="search" value="@ViewBag.Search" placeholder="Admission no., student, mobile, guardian" />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label" for="studentClass">Class</label>
+                <select class="form-select" id="studentClass" name="classId">
+                    <option value="">All classes</option>
+                    @foreach (var schoolClass in classes)
+                    {
+                        if (selectedClassId == schoolClass.Slno.ToString())
+                        {
+                            <option value="@schoolClass.Slno" selected>@schoolClass.ClassName</option>
+                        }
+                        else
+                        {
+                            <option value="@schoolClass.Slno">@schoolClass.ClassName</option>
+                        }
+                    }
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label" for="studentStatus">Status</label>
+                <select class="form-select" id="studentStatus" name="status">
+                    <option value="">All statuses</option>
+                    <option value="1" selected="@(selectedStatus == "1")">Active</option>
+                    <option value="2" selected="@(selectedStatus == "2")">Inactive</option>
+                    <option value="3" selected="@(selectedStatus == "3")">Suspended</option>
+                    <option value="4" selected="@(selectedStatus == "4")">Transferred</option>
+                    <option value="5" selected="@(selectedStatus == "5")">Alumni</option>
+                </select>
+            </div>
+            <div class="col-md-2 d-flex gap-2">
+                <button type="submit" class="btn btn-outline-primary flex-fill">Filter</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Reset</a>
+            </div>
+        </div>
+    </div>
+</form>
+
+<div class="card shadow-sm border-0 mb-4">
+    <div class="card-body p-0">
+        @(Html.DevExtreme().DataGrid<StudentSummaryDto>()
+            .ID("studentsGrid")
+            .DataSource(Model)
+            .KeyExpr("Slno")
+            .ShowBorders(false)
+            .RowAlternationEnabled(true)
+            .HoverStateEnabled(true)
+            .NoDataText("No students enrolled yet.")
+            .SearchPanel(search => search
+                .Visible(true)
+                .Width(280)
+                .Placeholder("Search by name, adm no, or mobile..."))
+            .HeaderFilter(headerFilter => headerFilter.Visible(true))
+            .Paging(paging => paging.PageSize(20))
+            .Pager(pager => pager
+                .Visible(true)
+                .ShowPageSizeSelector(true)
+                .AllowedPageSizes(new[] { 10, 20, 50, 100 })
+                .ShowInfo(true)
+                .ShowNavigationButtons(true))
+            .Columns(columns =>
+            {
+                columns.AddFor(m => m.AdmissionNo)
+                    .Caption("Adm No")
+                    .Width(180)
+                    .CellTemplate(@<text>
+<a href="@Url.Action("Details", "Students")/<%- data.Slno %>" class="fw-semibold text-decoration-none">
+                    <%- data.AdmissionNo %>
+                    </a>
+                </text>);
+
+                columns.AddFor(m => m.FullName)
+                    .Caption("Student Name")
+                    .MinWidth(180)
+                    .CellTemplate(@<text>
+<div class="d-flex align-items-center gap-2">
+                    <div class="rounded-circle bg-light d-flex align-items-center justify-content-center text-primary fw-bold" style="width: 32px; height: 32px; font-size: 13px;">
+                        <%- data.FullName ? data.FullName.charAt(0) : 'S' %>
+                        </div>
+                        <div>
+                            <div class="fw-semibold"><%- data.FullName %></div>
+                            <div class="text-muted small"><%- data.Gender == 'M' ? 'Male' : data.Gender == 'F' ? 'Female' : 'Other' %></div>
+                        </div>
+                    </div>
+                </text>);
+
+                columns.AddFor(m => m.ClassName)
+                    .Caption("Class")
+                    .Width(90)
+                     .CellTemplate(@<text><a href="@Url.Action("ClassName", "Students")/<%- data.Slno %>" class="fw-semibold text-decoration-none">
+                    <%- data.ClassName %>
+                    </a>
+                </text>);
+
+                columns.AddFor(m => m.MobileNumber)
+                    .Caption("Mobile")
+                    .Width(130);
+
+                columns.AddFor(m => m.PrimaryGuardianName)
+                    .Caption("Guardian / Parent")
+                    .Width(160)
+                    .CellTemplate(@<text>
+<div>
+                    <div><%- data.PrimaryGuardianName || '-' %></div>
+                    <small class="text-muted"><%- data.PrimaryGuardianMobile || '' %></small>
+                </div>
+            </text>);
+
+                columns.AddFor(m => m.AdmissionDate)
+                    .Caption("Admission Date")
+                    .DataType(GridColumnDataType.Date)
+                    .Format("dd MMM yyyy")
+                    .Width(130);
+
+        columns.AddFor(m => m.Status)
+            .Caption("Status")
+            .Width(100)
+            .Alignment(HorizontalAlignment.Center)
+            .CellTemplate(@<text>
+<% if (data.Status == 1) { %>
+            <span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1">Active</span>
+            <% } else if (data.Status == 2) { %>
+                <span class="badge bg-secondary-subtle text-secondary border border-secondary-subtle px-2 py-1">Inactive</span>
+                <% } else if (data.Status == 3) { %>
+                    <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle px-2 py-1">Suspended</span>
+                    <% } else if (data.Status == 4) { %>
+                        <span class="badge bg-info-subtle text-info-emphasis border border-info-subtle px-2 py-1">Transferred</span>
+                        <% } else { %>
+                            <span class="badge bg-dark-subtle text-dark border border-dark-subtle px-2 py-1">Alumni</span>
+                            <% } %>
+                            </text>);
+
+                            columns.Add()
+                                .Caption("Actions")
+                                .Width(130)
+                                .Alignment(HorizontalAlignment.Center)
+                                .AllowFiltering(false)
+                                .AllowSorting(false)
+                                .CellTemplate(@<text>
+<div class="d-inline-flex gap-1">
+                                <a href="@Url.Action("Details", "Students")/<%- data.Slno %>" class="btn btn-sm btn-outline-secondary py-0 px-2" title="View Profile">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+                                <a href="@Url.Action("Edit", "Students")/<%- data.Slno %>" class="btn btn-sm btn-outline-primary py-0 px-2" title="Edit Student">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                            </div>
+                        </text>);
+                    }))
+                </div>
+            </div>

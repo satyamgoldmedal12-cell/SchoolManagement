@@ -24,7 +24,7 @@ public class AccountController : BaseController
     {
         if (User.Identity?.IsAuthenticated == true)
         {
-            return RedirectAfterSignIn(returnUrl);
+            return RedirectToAction("Index", "Home");
         }
 
         return View(new LoginViewModel { ReturnUrl = returnUrl });
@@ -51,7 +51,7 @@ public class AccountController : BaseController
             return RedirectToAction(nameof(ChangeTemporaryPassword));
         }
 
-        return RedirectAfterSignIn(model.ReturnUrl);
+        return RedirectToAction("Index", "Home");
     }
 
     [Authorize(Policy = "PasswordSetup")]
@@ -186,13 +186,8 @@ public class AccountController : BaseController
         return View();
     }
 
-    private IActionResult RedirectAfterSignIn(string? returnUrl)
+    private IActionResult RedirectAfterSignIn(string? returnUrl = null)
     {
-        if (Url.IsLocalUrl(returnUrl))
-        {
-            return LocalRedirect(returnUrl!);
-        }
-
         return RedirectToAction("Index", "Home");
     }
 }

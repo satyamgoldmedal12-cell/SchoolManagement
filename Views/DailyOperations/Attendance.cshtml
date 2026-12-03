@@ -1,0 +1,36 @@
+@model DailyAttendanceViewModel
+@{
+    ViewData["Title"] = "Daily Attendance";
+}
+
+<div class="d-flex justify-content-between align-items-start mb-4"><div><h1 class="h3 mb-1">Daily Attendance</h1><p class="text-muted mb-0">Load a class, review student names, then save attendance.</p></div><a asp-action="Index" class="btn btn-outline-secondary">Daily Operations</a></div>
+
+<form method="get" class="card shadow-sm border-0 mb-4"><div class="card-body"><div class="row g-3 align-items-end">
+    <div class="col-md-3"><label class="form-label" for="academicYearId">Academic year</label><select class="form-select" id="academicYearId" name="academicYearId"><option value="">Choose year</option>@foreach (var year in Model.AcademicYears) { @if (year.AcademicYearId == Model.AcademicYearId) { <option value="@year.AcademicYearId" selected>@year.AcademicYearName</option> } else { <option value="@year.AcademicYearId">@year.AcademicYearName</option> } }</select></div>
+    <div class="col-md-3"><label class="form-label" for="classId">Class</label><select class="form-select" id="classId" name="classId"><option value="">Choose class</option>@foreach (var schoolClass in Model.Classes) { @if (schoolClass.Slno == Model.ClassId) { <option value="@schoolClass.Slno" selected>@schoolClass.ClassName</option> } else { <option value="@schoolClass.Slno">@schoolClass.ClassName</option> } }</select></div>
+    <div class="col-md-2"><label class="form-label" for="sectionId">Section</label><select class="form-select" id="sectionId" name="sectionId"><option value="">All sections</option>@foreach (var classSection in Model.Sections) { @if (classSection.SectionId == Model.SectionId) { <option value="@classSection.SectionId" selected>@classSection.ClassName - @classSection.SectionName</option> } else { <option value="@classSection.SectionId">@classSection.ClassName - @classSection.SectionName</option> } }</select></div>
+    <div class="col-md-2"><label class="form-label" for="attendanceDate">Date</label><input class="form-control" id="attendanceDate" name="attendanceDate" type="date" value="@Model.AttendanceDate.ToString("yyyy-MM-dd")" /></div>
+    <div class="col-md-2"><button class="btn btn-outline-primary w-100" type="submit">Load students</button></div>
+</div></div></form>
+
+@if (Model.ClassId > 0 && Model.AcademicYearId > 0)
+{
+    @if (Model.Students.Count == 0) { <div class="alert alert-info">No active students were found for this class and section.</div> }
+    else if (ViewData["CanAdd"] is true)
+    {
+        <form asp-action="Attendance" method="post" class="card shadow-sm border-0"><div class="card-body">
+            <input asp-for="AcademicYearId" type="hidden" /><input asp-for="ClassId" type="hidden" /><input asp-for="SectionId" type="hidden" /><input asp-for="AttendanceDate" type="hidden" />
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+            <div class="table-responsive"><table class="table align-middle"><thead><tr><th>Admission no.</th><th>Student</th><th>Section</th><th>Roll</th><th>Status</th><th>Remarks</th></tr></thead><tbody>
+            @for (var i = 0; i < Model.Students.Count; i++)
+            {
+                <tr><td>@Model.Students[i].AdmissionNo<input asp-for="Students[i].StudentSlno" type="hidden" /><input asp-for="Students[i].AdmissionNo" type="hidden" /><input asp-for="Students[i].StudentName" type="hidden" /></td><td>@Model.Students[i].StudentName</td><td>@Model.Students[i].SectionName</td><td>@Model.Students[i].RollNo</td><td><select asp-for="Students[i].Status" class="form-select form-select-sm"><option value="1">Present</option><option value="2">Absent</option><option value="3">Late</option><option value="4">Leave</option></select></td><td><input asp-for="Students[i].Remarks" class="form-control form-control-sm" maxlength="250" /></td></tr>
+            }
+            </tbody></table></div>
+            <div class="text-end"><button class="btn btn-primary" type="submit">Save attendance</button></div>
+        </div></form>
+    }
+    else { <div class="alert alert-info">You have view access only. Contact an administrator to save attendance.</div> }
+}
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

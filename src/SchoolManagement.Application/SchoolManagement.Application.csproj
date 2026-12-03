@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>SchoolManagement</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SchoolManagement.Domain\SchoolManagement.Domain.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\FontAwesomeIconClasses.json" LogicalName="SchoolManagement.FontAwesomeIcons.json" />
+    <EmbeddedResource Include="Resources\FlaticonIconClasses.json" LogicalName="SchoolManagement.FlaticonIcons.json" />
+    <EmbeddedResource Include="..\..\wwwroot\lib\bootstrap-icons\bootstrap-icons.min.css" LogicalName="SchoolManagement.BootstrapIcons.css" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="6.1.6" />
+  </ItemGroup>
+
+</Project>
