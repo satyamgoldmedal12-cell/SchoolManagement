@@ -1,0 +1,15 @@
+@model AcademicRecordInput
+@{
+    var prefix = ViewData["Prefix"] as string ?? string.Empty;
+    var canRemove = ViewData["CanRemove"] is true;
+}
+<div class="academic-record border rounded-3 p-3">
+    <div class="d-flex align-items-center justify-content-between gap-2 mb-3"><h3 class="h6 mb-0">Previous record</h3>@if (canRemove) { <button type="button" class="btn btn-sm btn-outline-danger" data-remove-academic>Remove</button> }</div>
+    <div class="row g-3">
+        <div class="col-md-4"><label class="form-label" for="@(prefix + "-InstitutionName")">School or institution</label><input class="form-control" id="@(prefix + "-InstitutionName")" name="@(prefix + ".InstitutionName")" value="@Model.InstitutionName" /></div>
+        <div class="col-md-2"><label class="form-label" for="@(prefix + "-BoardName")">Board</label><input class="form-control" id="@(prefix + "-BoardName")" name="@(prefix + ".BoardName")" value="@Model.BoardName" /></div>
+        <div class="col-md-2"><label class="form-label" for="@(prefix + "-ClassCompleted")">Class completed</label><input class="form-control" id="@(prefix + "-ClassCompleted")" name="@(prefix + ".ClassCompleted")" value="@Model.ClassCompleted" /></div>
+        <div class="col-md-2"><label class="form-label" for="@(prefix + "-PassingYear")">Passing year</label><input type="number" min="1900" max="2100" class="form-control" id="@(prefix + "-PassingYear")" name="@(prefix + ".PassingYear")" value="@Model.PassingYear" /></div>
+        <div class="col-md-2"><label class="form-label" for="@(prefix + "-Percentage")">Percentage</label><input type="number" min="0" max="100" step="0.01" class="form-control" id="@(prefix + "-Percentage")" name="@(prefix + ".Percentage")" value="@Model.Percentage" /></div>
+    </div>
+</div>

@@ -1,0 +1,19 @@
+@model HomeworkPageViewModel
+@{
+    ViewData["Title"] = "Homework";
+}
+
+<div class="d-flex justify-content-between align-items-start mb-4"><div><h1 class="h3 mb-1">Homework</h1><p class="text-muted mb-0">Assign academic work by class, section, and subject.</p></div><a asp-action="Index" class="btn btn-outline-secondary">Daily Operations</a></div>
+@if (ViewData["CanAdd"] is true)
+{
+    <form asp-action="Homework" method="post" class="card shadow-sm border-0 mb-4"><div class="card-body"><div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div><div class="row g-3">
+        <div class="col-md-3"><label asp-for="NewHomework.AcademicYearId" class="form-label"></label><select asp-for="NewHomework.AcademicYearId" class="form-select"><option value="">Choose year</option>@foreach (var year in Model.AcademicYears) { <option value="@year.AcademicYearId">@year.AcademicYearName</option> }</select></div>
+        <div class="col-md-3"><label asp-for="NewHomework.ClassId" class="form-label"></label><select asp-for="NewHomework.ClassId" class="form-select"><option value="">Choose class</option>@foreach (var schoolClass in Model.Classes) { <option value="@schoolClass.Slno">@schoolClass.ClassName</option> }</select></div>
+        <div class="col-md-3"><label asp-for="NewHomework.SectionId" class="form-label"></label><select asp-for="NewHomework.SectionId" class="form-select"><option value="">All sections</option>@foreach (var classSection in Model.Sections) { <option value="@classSection.SectionId">@classSection.ClassName - @classSection.SectionName</option> }</select></div>
+        <div class="col-md-3"><label asp-for="NewHomework.SubjectId" class="form-label"></label><select asp-for="NewHomework.SubjectId" class="form-select"><option value="">Choose subject</option>@foreach (var subject in Model.Subjects) { <option value="@subject.SubjectId">@subject.SubjectName</option> }</select></div>
+        <div class="col-md-4"><label asp-for="NewHomework.Title" class="form-label"></label><input asp-for="NewHomework.Title" class="form-control" /></div><div class="col-md-4"><label asp-for="NewHomework.AssignedDate" class="form-label"></label><input asp-for="NewHomework.AssignedDate" type="date" class="form-control" /></div><div class="col-md-4"><label asp-for="NewHomework.DueDate" class="form-label"></label><input asp-for="NewHomework.DueDate" type="date" class="form-control" /></div>
+        <div class="col-12"><label asp-for="NewHomework.Description" class="form-label"></label><textarea asp-for="NewHomework.Description" class="form-control" rows="2"></textarea></div><div class="col-12 text-end"><button class="btn btn-primary" type="submit">Assign homework</button></div>
+    </div></div></form>
+}
+<div class="card shadow-sm border-0"><div class="card-body"><div class="table-responsive"><table class="table align-middle mb-0"><thead><tr><th>Class</th><th>Subject</th><th>Homework</th><th>Assigned</th><th>Due</th></tr></thead><tbody>@foreach (var item in Model.Homework) { <tr><td>@item.ClassName @item.SectionName</td><td>@item.SubjectName</td><td><strong>@item.Title</strong><br /><small class="text-muted">@item.Description</small></td><td>@item.AssignedDate.ToString("dd MMM yyyy")</td><td>@item.DueDate.ToString("dd MMM yyyy")</td></tr> }</tbody></table></div></div></div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

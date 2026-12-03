@@ -19,41 +19,59 @@
         @await RenderSectionAsync("GridAssets")
     }
 </head>
-<body>
-    <header class="border-bottom mb-3">
-        <nav class="navbar navbar-light bg-white" aria-label="Account">
-            <div class="container-fluid gap-2">
-                @if (signedIn)
-                {
-                    <button class="navbar-toggler d-md-none" type="button" data-bs-toggle="collapse"
-                            data-bs-target="#school-sidebar" aria-controls="school-sidebar"
-                            aria-expanded="false" aria-label="Toggle navigation">
-                        <span class="navbar-toggler-icon"></span>
-                    </button>
-                }
-                <a class="navbar-brand me-auto" asp-controller="Home" asp-action="Index">SchoolManagement</a>
+<body class="school-app">
+    <header class="school-header">
+        <nav class="school-header-inner" aria-label="Account">
+            @if (signedIn)
+            {
+                <button class="school-menu-toggle d-md-none" type="button" data-bs-toggle="offcanvas"
+                        data-bs-target="#school-sidebar" aria-controls="school-sidebar"
+                        aria-label="Toggle navigation">
+                    <i class="fi fi-rr-menu-burger" aria-hidden="true"></i>
+                </button>
+            }
+            <a class="school-brand" asp-controller="Home" asp-action="Index">
+                <span class="school-brand-mark" aria-hidden="true">
+                    <i class="fi fi-rr-book-open-cover"></i>
+                </span>
+                <span>SchoolManagement</span>
+            </a>
 
+            <div class="school-account">
                 @if (signedIn)
                 {
-                    <span class="navbar-text d-none d-sm-inline text-break">@User.Identity?.Name</span>
+                    <span class="school-account-name d-none d-sm-inline" title="@User.Identity?.Name">@User.Identity?.Name</span>
+                    <a class="school-avatar-link" asp-controller="Profile" asp-action="Index" aria-label="My Profile">
+                        <partial name="_ProfileAvatar" />
+                    </a>
                     <form asp-controller="Account" asp-action="Logout" method="post">
-                        <button type="submit" class="btn btn-outline-primary btn-sm">Log out</button>
+                        <button type="submit" class="btn btn-sm school-account-button">Log out</button>
                     </form>
                 }
                 else
                 {
-                    <a class="nav-link text-dark" asp-controller="Account" asp-action="Login">Log in</a>
+                    <a class="btn btn-sm school-account-button" asp-controller="Account" asp-action="Login">Log in</a>
                 }
             </div>
         </nav>
     </header>
 
-    <div class="@(signedIn ? "school-shell" : ViewData["WideContent"] is true ? "container-fluid px-3 px-lg-4" : "container")">
+    <div class="school-main-layout @(signedIn ? "school-shell" : ViewData["WideContent"] is true ? "container-fluid px-3 px-lg-4" : "container")">
         @if (signedIn)
         {
-            <aside id="school-sidebar" class="school-sidebar collapse d-md-block">
-                @await Component.InvokeAsync("PageMenu")
-            </aside>
+            <div class="school-navigation">
+                <aside id="school-sidebar" class="school-sidebar offcanvas-md offcanvas-start"
+                       tabindex="-1" aria-labelledby="school-sidebar-title">
+                    <div class="offcanvas-header school-sidebar-header">
+                        <h2 id="school-sidebar-title" class="offcanvas-title h6 mb-0">Navigation</h2>
+                        <button type="button" class="btn-close" data-bs-dismiss="offcanvas"
+                                data-bs-target="#school-sidebar" aria-label="Close navigation"></button>
+                    </div>
+                    <div class="offcanvas-body school-sidebar-body">
+                        @await Component.InvokeAsync("PageMenu")
+                    </div>
+                </aside>
+            </div>
         }
         <main role="main" class="school-content pb-3">
             @if (TempData["Success"] is string success)
@@ -70,9 +88,10 @@
         </main>
     </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - SchoolManagement - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+    <footer class="school-footer">
+        <div class="school-footer-inner">
+            <span>&copy; @DateTime.Now.Year SchoolManagement</span>
+            <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
         </div>
     </footer>
 

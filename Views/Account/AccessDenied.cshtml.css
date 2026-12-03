@@ -1,0 +1,110 @@
+.access-denied {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 64rem;
+  margin: clamp(.4rem, 4vw, 3.25rem) auto;
+  overflow: hidden;
+  border: 1px solid #dce8e8;
+  border-radius: 1.25rem;
+  background: #fff;
+  box-shadow: 0 1.2rem 3.5rem -2rem #102c3b60;
+}
+
+.access-denied-copy {
+  align-self: center;
+  padding: clamp(1.5rem, 4.75vw, 4rem);
+}
+
+.access-denied h1 {
+  max-width: 12ch;
+  margin: 0 0 1rem;
+  color: #102c3b;
+  font-size: clamp(2.35rem, 4.35vw, 4rem);
+  font-weight: 750;
+  letter-spacing: -.06em;
+  line-height: 1.04;
+}
+
+.access-denied p {
+  max-width: 34ch;
+  margin-bottom: 1.6rem;
+  color: #476168;
+  line-height: 1.65;
+}
+
+.access-denied ::deep .access-denied-home {
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  min-height: 2.8rem;
+  padding: .6rem 1rem;
+  border-radius: .65rem;
+  background: #126b5f;
+  color: #fff;
+  font-size: .9rem;
+  font-weight: 650;
+}
+
+.access-denied ::deep .access-denied-home:hover {
+  background: #0e534a;
+  color: #fff;
+}
+
+.access-denied ::deep .access-denied-home:focus-visible {
+  outline: 2px solid #126b5f;
+  outline-offset: 3px;
+}
+
+.access-denied ::deep .access-denied-home i {
+  display: flex;
+}
+
+.access-denied-visual {
+  display: grid;
+  position: relative;
+  min-height: 11rem;
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    repeating-radial-gradient(circle at center, transparent 0 1.7rem, #a9efdf25 1.75rem 1.79rem, transparent 1.86rem 2.28rem),
+    radial-gradient(ellipse at 64% 39%, #256358 0%, #163943 55%, #102a39 100%);
+}
+
+.access-denied-emblem {
+  display: grid;
+  width: clamp(5rem, 11vw, 9rem);
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid #a6eddb70;
+  border-radius: 27%;
+  background: linear-gradient(150deg, #2a776b, #174353);
+  color: #d0fbef;
+  box-shadow: 0 1rem 2.25rem #071c2a70, inset 0 0 0 .35rem #ffffff0c;
+  transform: rotate(-8deg);
+}
+
+.access-denied-emblem i {
+  display: flex;
+  grid-area: 1 / 1;
+  transform: rotate(8deg);
+}
+
+.access-denied-emblem .fi-rr-shield {
+  font-size: clamp(3rem, 6.5vw, 5.4rem);
+}
+
+.access-denied-emblem .fi-rr-lock {
+  font-size: clamp(1.2rem, 2.55vw, 2rem);
+  margin-top: -.3rem;
+}
+
+@media (min-width: 900px) {
+  .access-denied {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  }
+
+  .access-denied-visual {
+    min-height: 24rem;
+  }
+}

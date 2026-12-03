@@ -40,7 +40,7 @@ public class DesignationsController : BaseController
             return View(await PrepareCreateModelAsync(model));
         }
 
-        var result = await _catalogService.CreateDesignationAsync(model.DesignationName, model.RoleId, CurrentUserId);
+        var result = await _catalogService.CreateDesignationAsync(model.DesignationName, model.RoleId, CurrentUserSlno);
         if (!result.Succeeded)
         {
             AddModelErrors(result);

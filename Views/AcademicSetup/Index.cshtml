@@ -1,0 +1,36 @@
+@{
+    ViewData["Title"] = "Academic Setup";
+    var activeYear = ViewData["ActiveYear"] as string;
+}
+
+<div class="mb-4">
+    <h1 class="h3 mb-1">Academic Setup</h1>
+    <p class="text-muted mb-0">Set up the academic year, class sections, and subjects taught in each class.</p>
+</div>
+
+@if (!string.IsNullOrWhiteSpace(activeYear))
+{
+    <div class="alert alert-success"><strong>Active academic year:</strong> @activeYear</div>
+}
+else
+{
+    <div class="alert alert-warning">Create and activate an academic year before assigning subjects.</div>
+}
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <a asp-action="AcademicYears" class="card h-100 text-decoration-none shadow-sm border-0">
+            <div class="card-body"><div class="fs-3 text-primary mb-2"><i class="bi bi-calendar-range"></i></div><h2 class="h5 text-dark">Academic Years</h2><p class="text-muted mb-0">Create years such as 2026-27 and select the active year.</p></div>
+        </a>
+    </div>
+    <div class="col-md-4">
+        <a asp-action="Sections" class="card h-100 text-decoration-none shadow-sm border-0">
+            <div class="card-body"><div class="fs-3 text-primary mb-2"><i class="bi bi-collection"></i></div><h2 class="h5 text-dark">Class Sections</h2><p class="text-muted mb-0">Create sections like A, B, C under each class.</p></div>
+        </a>
+    </div>
+    <div class="col-md-4">
+        <a asp-action="ClassSubjects" class="card h-100 text-decoration-none shadow-sm border-0">
+            <div class="card-body"><div class="fs-3 text-primary mb-2"><i class="bi bi-journal-check"></i></div><h2 class="h5 text-dark">Class Subjects</h2><p class="text-muted mb-0">Assign active subjects to a class for an academic year.</p></div>
+        </a>
+    </div>
+</div>

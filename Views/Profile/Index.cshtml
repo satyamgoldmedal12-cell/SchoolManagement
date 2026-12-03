@@ -1,0 +1,55 @@
+@model ProfileEditViewModel
+@{
+    ViewData["Title"] = "My Profile";
+}
+
+<section class="profile-page" aria-labelledby="profile-title">
+    <h1 id="profile-title" class="h3 mb-3">My Profile</h1>
+    <form asp-action="UploadPhoto" method="post" enctype="multipart/form-data" class="profile-form profile-photo-form mb-3">
+        <div class="profile-photo-preview">
+            <partial name="_ProfileAvatar" />
+        </div>
+        <div class="profile-photo-fields">
+            <label for="profile-photo" class="form-label fw-semibold">Profile photo</label>
+            <input id="profile-photo" name="photo" type="file" class="form-control"
+                   accept="image/jpeg,image/png,image/webp" aria-describedby="profile-photo-help" required />
+            <p id="profile-photo-help" class="form-text mb-3">JPEG, PNG, or WebP, up to 5 MB.</p>
+            <button type="submit" class="btn btn-outline-primary btn-sm">Upload photo</button>
+        </div>
+    </form>
+
+    <form asp-action="Index" method="post" class="profile-form">
+        <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+        <input asp-for="Version" type="hidden" />
+
+        <dl class="profile-email">
+            <dt>Sign-in email</dt>
+            <dd>@Model.Email</dd>
+        </dl>
+
+        <div class="mb-3">
+            <label asp-for="FullName" class="form-label"></label>
+            <input asp-for="FullName" class="form-control" autocomplete="name" />
+            <span asp-validation-for="FullName" class="text-danger"></span>
+        </div>
+
+        <div class="mb-4">
+            <label asp-for="PhoneNumber" class="form-label"></label>
+            <input asp-for="PhoneNumber" class="form-control" type="tel" autocomplete="tel" />
+            <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+        </div>
+
+        @if (Context.Response.StatusCode == Microsoft.AspNetCore.Http.StatusCodes.Status409Conflict)
+        {
+            <a asp-action="Index" class="btn btn-primary">Reload profile</a>
+        }
+        else
+        {
+            <button type="submit" class="btn btn-primary">Save changes</button>
+        }
+    </form>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -53,7 +53,7 @@ public sealed class PageInRoleController(PageInRoleService pageRights) : BaseCon
             : null;
         try
         {
-            var rowVersion = await pageRights.SaveAsync(update, CurrentUserId, sessionId, cancellationToken);
+            var rowVersion = await pageRights.SaveAsync(update, CurrentUserSlno, sessionId, cancellationToken);
             return Json(new { rowVersion });
         }
         catch (SqlException exception) when (exception.Number is >= 51040 and <= 51043)

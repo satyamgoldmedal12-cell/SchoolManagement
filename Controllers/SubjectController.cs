@@ -9,22 +9,15 @@ namespace SchoolManagement.Controllers;
 
 [Authorize]
 
-public class SubjectController : BaseController
+public sealed class SubjectController(ISubjectService subjectService) : BaseController
 {
-    private readonly ISubjectService _subjectService;
-
-    public SubjectController(ISubjectService subjectService)
-    {
-        _subjectService = subjectService;
-    }
-
     [HttpGet]
     [Authorize(Policy = PageAccessRequirement.ReadPolicy)]
     public async Task<IActionResult> Index([FromServices] PageAccessService pageAccess, CancellationToken cancellationToken)
     {
         ViewData["CanAdd"] = await pageAccess.CanAccessAsync(User, ControllerContext.ActionDescriptor.ControllerName,
             requireAdd: true, cancellationToken);
-        var subjects = await _subjectService.GetSubjectsAsync(cancellationToken);
+        var subjects = await subjectService.GetSubjectsAsync(cancellationToken);
         return View(subjects);
     }
 
@@ -44,7 +37,7 @@ public class SubjectController : BaseController
             return View(model);
         }
 
-        var result = await _subjectService.CreateSubject(model, CurrentUserId, cancellationToken);
+        var result = await subjectService.CreateSubjectAsync(model, await GetCurrentUserSlnoAsync(cancellationToken), cancellationToken);
 
         if (!result.Succeeded)
         {

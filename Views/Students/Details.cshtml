@@ -1,0 +1,216 @@
+@model StudentDetailsViewModel
+@{
+    var student = Model.Student;
+    ViewData["Title"] = $"Student - {student.FullName}";
+}
+
+<div class="mb-4">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-1 small">
+            <li class="breadcrumb-item"><a asp-action="Index">Students</a></li>
+            <li class="breadcrumb-item active" aria-current="page">@student.FullName</li>
+        </ol>
+    </nav>
+    <div class="d-flex justify-content-between align-items-center">
+        <div>
+            <h1 class="h3 mb-0">@student.FullName</h1>
+            <p class="text-muted small mb-0">Admission No: <span class="badge bg-light text-dark border">@student.AdmissionNo</span></p>
+        </div>
+        <div class="d-flex gap-2">
+            <a asp-action="Edit" asp-route-id="@student.Slno" class="btn btn-primary d-inline-flex align-items-center gap-1">
+                <i class="bi bi-pencil"></i>
+                <span>Edit Profile</span>
+            </a>
+            <form asp-action="Delete" asp-route-id="@student.Slno" method="post" onsubmit="return confirm('Are you sure you want to delete this student record?');">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="btn btn-outline-danger">
+                    <i class="bi bi-trash"></i>
+                </button>
+            </form>
+            <a asp-action="Index" class="btn btn-outline-secondary">Back</a>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- Left Column: Student Quick Info Card -->
+    <div class="col-lg-4">
+        <div class="card shadow-sm border-0 mb-4 text-center">
+            <div class="card-body p-4">
+                <div class="rounded-circle bg-primary-subtle text-primary mx-auto d-flex align-items-center justify-content-center fw-bold mb-3" style="width: 80px; height: 80px; font-size: 28px;">
+                    @(string.IsNullOrEmpty(student.FullName) ? "S" : student.FullName.Substring(0, 1))
+                </div>
+                <h5 class="card-title mb-1">@student.FullName</h5>
+                <p class="text-muted small mb-2">Class @student.CurrentClassId @(student.CurrentSectionId.HasValue ? $"- Section {student.CurrentSectionId}" : "")</p>
+
+                <div class="mb-3">
+                    @if (student.Status == 1)
+                    {
+                        <span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1">Active Student</span>
+                    }
+                    else if (student.Status == 2)
+                    {
+                        <span class="badge bg-secondary-subtle text-secondary border border-secondary-subtle px-2 py-1">Inactive</span>
+                    }
+                    else if (student.Status == 3)
+                    {
+                        <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle px-2 py-1">Suspended</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-info-subtle text-info-emphasis border border-info-subtle px-2 py-1">Transferred / Alumni</span>
+                    }
+                </div>
+
+                <hr class="my-3 opacity-25">
+
+                <div class="text-start small">
+                    <div class="d-flex justify-content-between py-1 border-bottom">
+                        <span class="text-muted">Admission Date:</span>
+                        <span class="fw-semibold">@student.AdmissionDate.ToString("dd MMM yyyy")</span>
+                    </div>
+                    <div class="d-flex justify-content-between py-1 border-bottom">
+                        <span class="text-muted">Gender:</span>
+                        <span class="fw-semibold">@(student.Gender == "M" ? "Male" : student.Gender == "F" ? "Female" : "Other")</span>
+                    </div>
+                    <div class="d-flex justify-content-between py-1 border-bottom">
+                        <span class="text-muted">Date of Birth:</span>
+                        <span class="fw-semibold">@student.DateOfBirth.ToString("dd MMM yyyy")</span>
+                    </div>
+                    <div class="d-flex justify-content-between py-1 border-bottom">
+                        <span class="text-muted">Blood Group:</span>
+                        <span class="fw-semibold">@(student.BloodGroup ?? "Not specified")</span>
+                    </div>
+                    <div class="d-flex justify-content-between py-1">
+                        <span class="text-muted">Roll No:</span>
+                        <span class="fw-semibold">@(student.RollNo?.ToString() ?? "Not assigned")</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Audit Trail Card -->
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-white py-3">
+                <h6 class="card-title mb-0 small text-uppercase text-muted fw-bold">Audit History</h6>
+            </div>
+            <div class="card-body small">
+                <div class="d-flex justify-content-between py-1 border-bottom">
+                    <span class="text-muted">Record Serial:</span>
+                    <span class="fw-mono">#@student.Slno</span>
+                </div>
+                <div class="d-flex justify-content-between py-1 border-bottom">
+                    <span class="text-muted">Log Revision:</span>
+                    <span class="badge bg-light text-dark border">Rev @student.LogNo</span>
+                </div>
+                <div class="d-flex justify-content-between py-1 border-bottom">
+                    <span class="text-muted">Created Date:</span>
+                    <span>@student.Createdt.ToString("dd MMM yyyy HH:mm") UTC</span>
+                </div>
+                @if (student.Lmodifydt.HasValue)
+                {
+                    <div class="d-flex justify-content-between py-1">
+                        <span class="text-muted">Last Modified:</span>
+                        <span>@student.Lmodifydt.Value.ToString("dd MMM yyyy HH:mm") UTC</span>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Column: Contact Details & Guardians -->
+    <div class="col-lg-8">
+        <!-- Contact & Address -->
+        <div class="card shadow-sm border-0 mb-4">
+            <div class="card-header bg-white py-3">
+                <h5 class="card-title h6 mb-0 text-primary d-flex align-items-center gap-2">
+                    <i class="bi bi-telephone"></i> Contact & Address Details
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-sm-6">
+                        <label class="text-muted small d-block">Primary Mobile</label>
+                        <span class="fw-semibold">@student.MobileNumber</span>
+                    </div>
+                    <div class="col-sm-6">
+                        <label class="text-muted small d-block">Emergency Contact</label>
+                        <span class="fw-semibold">@(student.EmergencyContact ?? "Not specified")</span>
+                    </div>
+                    <div class="col-sm-6">
+                        <label class="text-muted small d-block">Email Address</label>
+                        <span class="fw-semibold">@(student.Email ?? "Not specified")</span>
+                    </div>
+                    <div class="col-sm-6">
+                        <label class="text-muted small d-block">City / State</label>
+                        <span class="fw-semibold">@($"{student.City ?? ""}, {student.State ?? ""} {student.PostalCode ?? ""}".Trim(',', ' '))</span>
+                    </div>
+                    <div class="col-12">
+                        <label class="text-muted small d-block">Street Address</label>
+                        <span class="fw-semibold">@student.AddressLine1 @(string.IsNullOrEmpty(student.AddressLine2) ? "" : $", {student.AddressLine2}")</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Parent / Guardian Information -->
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                <h5 class="card-title h6 mb-0 text-primary d-flex align-items-center gap-2">
+                    <i class="bi bi-people"></i> Parent & Guardian Contacts
+                </h5>
+            </div>
+            <div class="card-body p-0">
+                @if (Model.Guardians.Any())
+                {
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="table-light small text-uppercase">
+                                <tr>
+                                    <th>Guardian Name</th>
+                                    <th>Relationship</th>
+                                    <th>Contact</th>
+                                    <th>Occupation</th>
+                                    <th>Type</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var g in Model.Guardians)
+                                {
+                                    <tr>
+                                        <td class="fw-semibold">@g.GuardianName</td>
+                                        <td><span class="badge bg-light text-dark border">@g.RelationshipType</span></td>
+                                        <td>
+                                            <div>@g.MobileNumber</div>
+                                            @if (!string.IsNullOrEmpty(g.Email))
+                                            {
+                                                <small class="text-muted">@g.Email</small>
+                                            }
+                                        </td>
+                                        <td>@(g.Occupation ?? "-")</td>
+                                        <td>
+                                            @if (g.IsPrimaryContact)
+                                            {
+                                                <span class="badge bg-primary-subtle text-primary border border-primary-subtle">Primary Contact</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge bg-light text-muted">Secondary</span>
+                                            }
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <div class="p-4 text-center text-muted">
+                        <p class="mb-0">No guardians registered for this student yet.</p>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

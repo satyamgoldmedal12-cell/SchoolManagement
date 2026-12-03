@@ -1,0 +1,222 @@
+@model StudentCreateViewModel
+@{
+    ViewData["Title"] = "New Student Admission";
+    var classes = ViewBag.Classes as IReadOnlyList<Classes> ?? [];
+}
+
+<div class="mb-4">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-1 small">
+            <li class="breadcrumb-item"><a asp-action="Index">Students</a></li>
+            <li class="breadcrumb-item active" aria-current="page">New Admission</li>
+        </ol>
+    </nav>
+    <h1 class="h3 mb-0">Student Admission</h1>
+    <p class="text-muted small">Enter student details and primary guardian contact.</p>
+</div>
+
+<form asp-action="Create" method="post">
+    @Html.AntiForgeryToken()
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+    <!-- Section 1: Academic & Admission Info -->
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-header bg-white py-3">
+            <h5 class="card-title h6 mb-0 text-primary d-flex align-items-center gap-2">
+                <i class="bi bi-mortarboard"></i> Academic & Admission Details
+            </h5>
+        </div>
+        <div class="card-body">
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label asp-for="AdmissionNo" class="form-label"></label>
+                    <input asp-for="AdmissionNo" class="form-control" />
+                    <span asp-validation-for="AdmissionNo" class="text-danger small"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="AdmissionDate" class="form-label"></label>
+                    <input asp-for="AdmissionDate" type="date" class="form-control" />
+                    <span asp-validation-for="AdmissionDate" class="text-danger small"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="CurrentClassId" class="form-label"></label>
+                    <select asp-for="CurrentClassId" class="form-select">
+                        <option value="">Choose a class</option>
+                        @if (classes.Any())
+                        {
+                            foreach (var schoolClass in classes)
+                            {
+                                <option value="@schoolClass.Slno">@schoolClass.ClassName</option>
+                            }
+                        }
+                        else
+                        {
+                            <option value="" disabled>No active classes available</option>
+                        }
+                    </select>
+                    <span asp-validation-for="CurrentClassId" class="text-danger small"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 2: Student Personal Info -->
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-header bg-white py-3">
+            <h5 class="card-title h6 mb-0 text-primary d-flex align-items-center gap-2">
+                <i class="bi bi-person"></i> Student Personal Information
+            </h5>
+        </div>
+        <div class="card-body">
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label asp-for="FirstName" class="form-label"></label>
+                    <input asp-for="FirstName" class="form-control" placeholder="First name" />
+                    <span asp-validation-for="FirstName" class="text-danger small"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="MiddleName" class="form-label"></label>
+                    <input asp-for="MiddleName" class="form-control" placeholder="Middle name (optional)" />
+                    <span asp-validation-for="MiddleName" class="text-danger small"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="LastName" class="form-label"></label>
+                    <input asp-for="LastName" class="form-control" placeholder="Last name" />
+                    <span asp-validation-for="LastName" class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-4">
+                    <label asp-for="DateOfBirth" class="form-label"></label>
+                    <input asp-for="DateOfBirth" type="date" class="form-control" />
+                    <span asp-validation-for="DateOfBirth" class="text-danger small"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="Gender" class="form-label"></label>
+                    <select asp-for="Gender" class="form-select">
+                        <option value="M">Male</option>
+                        <option value="F">Female</option>
+                        <option value="O">Other</option>
+                    </select>
+                    <span asp-validation-for="Gender" class="text-danger small"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="BloodGroup" class="form-label"></label>
+                    <select asp-for="BloodGroup" class="form-select">
+                        <option value="">Select blood group</option>
+                        <option value="A+">A+</option>
+                        <option value="A-">A-</option>
+                        <option value="B+">B+</option>
+                        <option value="B-">B-</option>
+                        <option value="O+">O+</option>
+                        <option value="O-">O-</option>
+                        <option value="AB+">AB+</option>
+                        <option value="AB-">AB-</option>
+                    </select>
+                </div>
+
+                <div class="col-md-4">
+                    <label asp-for="MobileNumber" class="form-label"></label>
+                    <input asp-for="MobileNumber" class="form-control" placeholder="+91 9876543210" />
+                    <span asp-validation-for="MobileNumber" class="text-danger small"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="EmergencyContact" class="form-label"></label>
+                    <input asp-for="EmergencyContact" class="form-control" placeholder="Alternate phone" />
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="Email" class="form-label"></label>
+                    <input asp-for="Email" type="email" class="form-control" placeholder="student@example.com" />
+                    <span asp-validation-for="Email" class="text-danger small"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 3: Residential Address -->
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-header bg-white py-3">
+            <h5 class="card-title h6 mb-0 text-primary d-flex align-items-center gap-2">
+                <i class="bi bi-geo-alt"></i> Residential Address
+            </h5>
+        </div>
+        <div class="card-body">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="AddressLine1" class="form-label"></label>
+                    <input asp-for="AddressLine1" class="form-control" placeholder="House / Flat / Street" />
+                    <span asp-validation-for="AddressLine1" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="AddressLine2" class="form-label"></label>
+                    <input asp-for="AddressLine2" class="form-control" placeholder="Area / Landmark" />
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="City" class="form-label"></label>
+                    <input asp-for="City" class="form-control" />
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="State" class="form-label"></label>
+                    <input asp-for="State" class="form-control" />
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="PostalCode" class="form-label"></label>
+                    <input asp-for="PostalCode" class="form-control" />
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 4: Primary Guardian Details -->
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-header bg-white py-3">
+            <h5 class="card-title h6 mb-0 text-primary d-flex align-items-center gap-2">
+                <i class="bi bi-people"></i> Primary Parent / Guardian Information
+            </h5>
+        </div>
+        <div class="card-body">
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label asp-for="GuardianName" class="form-label"></label>
+                    <input asp-for="GuardianName" class="form-control" placeholder="Parent or guardian full name" />
+                    <span asp-validation-for="GuardianName" class="text-danger small"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="RelationshipType" class="form-label"></label>
+                    <select asp-for="RelationshipType" class="form-select">
+                        <option value="Father">Father</option>
+                        <option value="Mother">Mother</option>
+                        <option value="Guardian">Guardian</option>
+                        <option value="Other">Other</option>
+                    </select>
+                    <span asp-validation-for="RelationshipType" class="text-danger small"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="GuardianOccupation" class="form-label"></label>
+                    <input asp-for="GuardianOccupation" class="form-control" placeholder="Profession / Business" />
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="GuardianMobile" class="form-label"></label>
+                    <input asp-for="GuardianMobile" class="form-control" placeholder="+91 9876543210" />
+                    <span asp-validation-for="GuardianMobile" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="GuardianEmail" class="form-label"></label>
+                    <input asp-for="GuardianEmail" type="email" class="form-control" placeholder="guardian@example.com" />
+                    <span asp-validation-for="GuardianEmail" class="text-danger small"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Form Actions -->
+    <div class="d-flex align-items-center gap-2 mb-5">
+        <button type="submit" class="btn btn-primary px-4 py-2">
+            <i class="bi bi-check-circle me-1"></i> Submit Admission
+        </button>
+        <a asp-action="Index" class="btn btn-outline-secondary px-4 py-2">Cancel</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

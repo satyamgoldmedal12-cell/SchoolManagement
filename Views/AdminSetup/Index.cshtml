@@ -1,0 +1,48 @@
+@model AdminSetupDashboard
+@{
+    ViewData["Title"] = "Admin Setup";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+    <div>
+        <p class="text-uppercase text-primary fw-semibold small mb-1">Administration</p>
+        <h1 class="h3 mb-1">Admin Setup</h1>
+        <p class="text-muted mb-0">Control users, access, academic configuration, and audit records from one place.</p>
+    </div>
+    @if (!string.IsNullOrWhiteSpace(Model.ActiveAcademicYear))
+    {
+        <span class="badge text-bg-success fs-6 px-3 py-2">Active Year: @Model.ActiveAcademicYear</span>
+    }
+</div>
+
+<div class="row row-cols-2 row-cols-md-4 g-3 mb-4">
+    <div class="col"><div class="card border-0 shadow-sm h-100"><div class="card-body"><div class="text-muted small">Active users</div><div class="fs-3 fw-bold">@Model.ActiveUsers</div></div></div></div>
+    <div class="col"><div class="card border-0 shadow-sm h-100"><div class="card-body"><div class="text-muted small">Students</div><div class="fs-3 fw-bold">@Model.ActiveStudents</div></div></div></div>
+    <div class="col"><div class="card border-0 shadow-sm h-100"><div class="card-body"><div class="text-muted small">Classes / sections</div><div class="fs-3 fw-bold">@Model.Classes <span class="fs-6 text-muted">/ @Model.Sections</span></div></div></div></div>
+    <div class="col"><div class="card border-0 shadow-sm h-100"><div class="card-body"><div class="text-muted small">Subjects</div><div class="fs-3 fw-bold">@Model.Subjects</div></div></div></div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-6">
+        <section class="card h-100 border-0 shadow-sm"><div class="card-body"><h2 class="h5"><i class="bi bi-people me-2 text-primary"></i>Users & organization</h2><p class="text-muted small">Create accounts and maintain the role structure used across the system.</p><div class="list-group list-group-flush">
+            <a asp-controller="Users" asp-action="Index" class="list-group-item list-group-item-action d-flex justify-content-between"><span>Users <small class="text-muted">(@Model.ActiveUsers active)</small></span><i class="bi bi-chevron-right"></i></a>
+            <a asp-controller="Roles" asp-action="Index" class="list-group-item list-group-item-action d-flex justify-content-between"><span>Roles <small class="text-muted">(@Model.Roles)</small></span><i class="bi bi-chevron-right"></i></a>
+            <a asp-controller="Designations" asp-action="Index" class="list-group-item list-group-item-action d-flex justify-content-between"><span>Designations <small class="text-muted">(@Model.Designations)</small></span><i class="bi bi-chevron-right"></i></a>
+        </div></div></section>
+    </div>
+    <div class="col-lg-6">
+        <section class="card h-100 border-0 shadow-sm"><div class="card-body"><h2 class="h5"><i class="bi bi-shield-lock me-2 text-primary"></i>Access & security</h2><p class="text-muted small">Control which screens users see and review account activity.</p><div class="list-group list-group-flush">
+            <a asp-controller="Pages" asp-action="Index" class="list-group-item list-group-item-action d-flex justify-content-between"><span>Module Path</span><i class="bi bi-chevron-right"></i></a>
+            <a asp-controller="PageInRole" asp-action="Index" class="list-group-item list-group-item-action d-flex justify-content-between"><span>Page Rights</span><i class="bi bi-chevron-right"></i></a>
+            <a asp-controller="LoginHistory" asp-action="Index" class="list-group-item list-group-item-action d-flex justify-content-between"><span>Login History</span><i class="bi bi-chevron-right"></i></a>
+        </div></div></section>
+    </div>
+    <div class="col-12">
+        <section class="card border-0 shadow-sm"><div class="card-body"><h2 class="h5"><i class="bi bi-mortarboard me-2 text-primary"></i>Academic master data</h2><p class="text-muted small">Complete this setup before running attendance, timetable, examination, or fees.</p><div class="row g-3">
+            <div class="col-md-3"><a asp-controller="AcademicSetup" asp-action="Index" class="btn btn-outline-primary w-100">Academic Setup</a></div>
+            <div class="col-md-3"><a asp-controller="Classes" asp-action="Index" class="btn btn-outline-primary w-100">Classes</a></div>
+            <div class="col-md-3"><a asp-controller="Subject" asp-action="Index" class="btn btn-outline-primary w-100">Subjects</a></div>
+            <div class="col-md-3"><a asp-controller="Students" asp-action="Index" class="btn btn-outline-primary w-100">Students</a></div>
+        </div></div></section>
+    </div>
+</div>

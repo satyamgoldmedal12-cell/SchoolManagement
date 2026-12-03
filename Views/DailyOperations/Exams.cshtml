@@ -1,0 +1,12 @@
+@model ExamPageViewModel
+@{
+    ViewData["Title"] = "Exams";
+}
+
+<div class="d-flex justify-content-between align-items-start mb-4"><div><h1 class="h3 mb-1">Exams</h1><p class="text-muted mb-0">Create an exam, then add its class-subject schedules.</p></div><div class="d-flex gap-2"><a asp-action="ExamSchedules" class="btn btn-outline-primary">Exam Schedules</a><a asp-action="Index" class="btn btn-outline-secondary">Daily Operations</a></div></div>
+@if (ViewData["CanAdd"] is true)
+{
+    <form asp-action="Exams" method="post" class="card shadow-sm border-0 mb-4"><div class="card-body"><div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div><div class="row g-3 align-items-end"><div class="col-md-4"><label asp-for="NewExam.AcademicYearId" class="form-label"></label><select asp-for="NewExam.AcademicYearId" class="form-select"><option value="">Choose year</option>@foreach (var year in Model.AcademicYears) { <option value="@year.AcademicYearId">@year.AcademicYearName</option> }</select></div><div class="col-md-3"><label asp-for="NewExam.ExamName" class="form-label"></label><input asp-for="NewExam.ExamName" class="form-control" placeholder="Unit Test 1" /></div><div class="col-md-2"><label asp-for="NewExam.StartDate" class="form-label"></label><input asp-for="NewExam.StartDate" type="date" class="form-control" /></div><div class="col-md-2"><label asp-for="NewExam.EndDate" class="form-label"></label><input asp-for="NewExam.EndDate" type="date" class="form-control" /></div><div class="col-md-1"><button class="btn btn-primary w-100" type="submit">Add</button></div></div></div></form>
+}
+<div class="card shadow-sm border-0"><div class="card-body"><div class="table-responsive"><table class="table align-middle mb-0"><thead><tr><th>Exam</th><th>Academic Year</th><th>Dates</th><th>Status</th><th></th></tr></thead><tbody>@foreach (var exam in Model.Exams) { <tr><td>@exam.ExamName</td><td>@exam.AcademicYearName</td><td>@exam.StartDate.ToString("dd MMM yyyy") – @exam.EndDate.ToString("dd MMM yyyy")</td><td>@if (exam.IsPublished) { <span class="badge text-bg-success">Published</span> } else { <span class="badge text-bg-secondary">Draft</span> }</td><td>@if (!exam.IsPublished && ViewData["CanAdd"] is true) { <form asp-action="PublishExam" method="post"><input name="examId" value="@exam.ExamId" type="hidden" /><button class="btn btn-sm btn-outline-success" type="submit">Publish</button></form> }</td></tr> }</tbody></table></div></div></div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }
